@@ -1,0 +1,921 @@
+{
+  "info": {
+    "name": "homeFULL | ЛР4 | локальные API проверки",
+    "_postman_id": "ff58580c-1384-47ae-b22d-936f0e72c987",
+    "description": "Postman collection для JSON API v1. Сначала выполните раздел 01 и 02, затем 03/04/05; имена учётных записей из переменных окружения. Не запускать против production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 | Регистрация и токены",
+      "item": [
+        {
+          "name": "Негатив: неверный пароль",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login/",
+            "description": "Публичная проверка; HTTP 401",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{clientUsername}}\",\n  \"password\": \"bad-password\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Сообщение не раскрывает учётные данные', () => pm.expect(pm.response.json().error).to.eql('Invalid credentials'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Логин клиента → clientToken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login/",
+            "description": "Публичная проверка; HTTP 200",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{clientUsername}}\",\n  \"password\": \"{{clientPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Ответ содержит bearer', () => {pm.expect(body.token).to.be.a('string').and.not.empty; pm.expect(body.token_type).to.eql('Bearer');});",
+                  "pm.environment.set('clientToken', body.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Логин сотрудника → employeeToken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login/",
+            "description": "Публичная проверка; HTTP 200",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{employeeUsername}}\",\n  \"password\": \"{{employeePassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b=pm.response.json();pm.test('Получен token', () => pm.expect(b.token).to.be.a('string').and.not.empty);pm.environment.set('employeeToken',b.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Логин администратора → adminToken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/login/",
+            "description": "Публичная проверка; HTTP 200",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b=pm.response.json();pm.test('Роль admin', () => pm.expect(b.role).to.eql('admin'));pm.environment.set('adminToken',b.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: неизвестный метод login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/auth/login/",
+            "description": "Публичная проверка; HTTP 405"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 405', () => pm.response.to.have.status(405));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: неверный email при регистрации",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/auth/register/",
+            "description": "Публичная проверка; HTTP 400",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"test_api_invalid\",\n  \"email\": \"invalid\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Ошибки полей', () => pm.expect(pm.response.json().fields).to.be.an('object'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 | Каталог и CRUD недвижимости",
+      "item": [
+        {
+          "name": "Каталог доступен без токена",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/properties/",
+            "description": "Публичная проверка; HTTP 200"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b=pm.response.json();pm.test('properties — массив',()=>pm.expect(b.properties).to.be.an('array'));if(b.properties.length){pm.environment.set('propertyId',b.properties[0].id);pm.environment.set('categoryId',b.properties[0].category_id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Список вакансий → vacancyId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/vacancies/",
+            "description": "Публичная проверка; HTTP 200"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b=pm.response.json();pm.test('vacancies — массив',()=>pm.expect(b.vacancies).to.be.an('array'));if(b.vacancies.length){pm.environment.set('vacancyId',b.vacancies[0].id);}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Карточка недвижимости",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/properties/{{propertyId}}/",
+            "description": "Публичная проверка; HTTP 200"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const p=pm.response.json().property;pm.test('ID совпадает',()=>pm.expect(p.id).to.eql(Number(pm.environment.get('propertyId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: несуществующий объект",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/properties/999999999/",
+            "description": "Публичная проверка; HTTP 404"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('JSON ошибка',()=>pm.expect(pm.response.json().error).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: создание без токена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/",
+            "description": "Публичная проверка; HTTP 401",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"test\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: клиент не может создавать",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/",
+            "description": "Ожидаемый код 403; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"test\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Сотрудник создаёт объект → createdPropertyId",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/",
+            "description": "Ожидаемый код 201; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"ЛР4 тестовый объект {{testSuffix}}\",\n  \"description\": \"Тестовое описание новой недвижимости\",\n  \"characteristics\": \"78 м2 две комнаты\",\n  \"price\": \"250000.00\",\n  \"category\": \"{{categoryId}}\",\n  \"is_active\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const b=pm.response.json();pm.test('Объект создан',()=>pm.expect(b.property.id).to.be.a('number'));pm.environment.set('createdPropertyId',b.property.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Сотрудник редактирует объект",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/",
+            "description": "Ожидаемый код 200; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"ЛР4 обновлённая квартира\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Название обновлено',()=>pm.expect(pm.response.json().property.title).to.include('обновлённая'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: другое лицо не может скрыть",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/",
+            "description": "Ожидаемый код 403; токен bearer из login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 | Оформление сделки и продажи",
+      "item": [
+        {
+          "name": "Негатив: покупка без токена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/buy/",
+            "description": "Публичная проверка; HTTP 401",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: покупка без подтверждения",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/buy/",
+            "description": "Ожидаемый код 400; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": false\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент покупает созданный объект",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/buy/",
+            "description": "Ожидаемый код 201; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const b=pm.response.json();pm.test('Состояние sold',()=>pm.expect(b.status).to.eql('sold'));pm.environment.set('createdSaleId',b.sale_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: повторная покупка",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/buy/",
+            "description": "Ожидаемый код 409; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"confirm\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: проданный объект нельзя активировать",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/properties/{{createdPropertyId}}/",
+            "description": "Ожидаемый код 409; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Клиент видит свои сделки",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sales/",
+            "description": "Ожидаемый код 200; токен bearer из login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "const b=pm.response.json();pm.test('Продажи — массив',()=>pm.expect(b.sales).to.be.an('array'));pm.test('Своя созданная продажа есть',()=>pm.expect(b.sales.some(s=>s.id===Number(pm.environment.get('createdSaleId')))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: список без токена",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/sales/",
+            "description": "Публичная проверка; HTTP 401"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Сотрудник видит свои сделки",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sales/",
+            "description": "Ожидаемый код 200; токен bearer из login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Ответ sales',()=>pm.expect(pm.response.json().sales).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 | Отклики на вакансию",
+      "item": [
+        {
+          "name": "Гость отправляет отклик",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vacancies/{{vacancyId}}/apply/",
+            "description": "Публичная проверка; HTTP 201",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Проверочный Кандидат\",\n  \"email\": \"candidate+vpo@example.org\",\n  \"phone\": \"\",\n  \"cover_letter\": \"Автоматическая проверка API, ЛР4\",\n  \"consent\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "const b=pm.response.json();pm.test('created=true',()=>pm.expect(b.created).to.eql(true));pm.environment.set('lastApplicationId',b.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Авторизованный клиент отправляет отклик",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vacancies/{{vacancyId}}/apply/",
+            "description": "Ожидаемый код 201; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Клиент ЛР4\",\n  \"email\": \"candidate+vpo@example.org\",\n  \"phone\": \"\",\n  \"cover_letter\": \"Автоматическая проверка API, ЛР4\",\n  \"consent\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: без согласия",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vacancies/{{vacancyId}}/apply/",
+            "description": "Публичная проверка; HTTP 400",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Проверочный Кандидат\",\n  \"email\": \"candidate+vpo@example.org\",\n  \"phone\": \"\",\n  \"cover_letter\": \"Автоматическая проверка API, ЛР4\",\n  \"consent\": false\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('consent обязателен',()=>pm.expect(pm.response.json().fields.consent).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: закрытая/неизвестная вакансия",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vacancies/999999999/apply/",
+            "description": "Публичная проверка; HTTP 404",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Проверочный Кандидат\",\n  \"email\": \"candidate+vpo@example.org\",\n  \"phone\": \"\",\n  \"cover_letter\": \"Автоматическая проверка API, ЛР4\",\n  \"consent\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Негатив: недействительный bearer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{invalidToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vacancies/{{vacancyId}}/apply/",
+            "description": "Ожидаемый код 401; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Проверочный Кандидат\",\n  \"email\": \"candidate+vpo@example.org\",\n  \"phone\": \"\",\n  \"cover_letter\": \"Автоматическая проверка API, ЛР4\",\n  \"consent\": true\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 | Права и совместимость старого API",
+      "item": [
+        {
+          "name": "Старый API без сессии возвращает 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/sales/",
+            "description": "Публичная проверка; HTTP 401"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Неверный метод нового API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{clientToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sales/",
+            "description": "Ожидаемый код 405; токен bearer из login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"x\": \"y\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 405', () => pm.response.to.have.status(405));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Неизвестный API маршрут",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/v1/not-existing/",
+            "description": "Публичная проверка; HTTP 404"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(!pm.environment.get('testSuffix')){pm.environment.set('testSuffix',Date.now().toString());}",
+          "if(!pm.environment.get('invalidToken')){pm.environment.set('invalidToken','invalid-token');}"
+        ]
+      }
+    }
+  ]
+}

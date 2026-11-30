@@ -1,0 +1,50 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.1.1, pluggy-1.6.0
+django: version: 5.2.17, settings: realty_project.settings (from ini)
+rootdir: C:\Users\Sanechka\Desktop\ВПО\Лабы\labs 3-5\project
+configfile: pytest-lr4.ini
+plugins: locust-2.47.0, cov-7.1.0, django-4.14.0
+collected 20 items
+
+api_tests\test_api_vpo.py ..............                                 [ 70%]
+api_tests\test_security.py ......                                        [100%]
+
+============================== warnings summary ===============================
+api_tests/test_api_vpo.py: 14 warnings
+api_tests/test_security.py: 6 warnings
+  C:\Users\Sanechka\Desktop\ВПО\Лабы\labs 3-5\project\venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: C:\Users\Sanechka\Desktop\ВПО\Лабы\labs 3-5\project\staticfiles\
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\Sanechka\Desktop\ВПО\Лабы\labs 3-5\project\evidence\lr4\api-pytest.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.12-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart   Cover   Missing
+--------------------------------------------------------------------------------------
+core\__init__.py                              0      0      0      0 100.00%
+core\admin.py                               114      2      0      0  98.25%   183, 211
+core\api_vpo.py                             239     34    102     28  81.23%   34, 40, 50, 95, 115, 118, 141, 144, 152, 158->160, 172, 175, 178, 188, 190, 198, 202, 211, 216, 219, 226, 231, 242-244, 252, 257, 259, 263, 271-274, 287, 295
+core\apps.py                                  7      0      0      0 100.00%
+core\charts.py                               56      0      4      0 100.00%
+core\context_processors.py                    7      0      0      0 100.00%
+core\decorators.py                           23      2      6      1  89.66%   31, 46
+core\external_api.py                         70      6     10      0  92.50%   131-136
+core\forms.py                               123     12     26      8  85.23%   30-32, 73, 85, 112->114, 151->exit, 158, 195-206, 218
+core\management\__init__.py                   0      0      0      0 100.00%
+core\management\commands\__init__.py          0      0      0      0 100.00%
+core\management\commands\seed_data.py       129      4     56      7  94.05%   242, 245, 258->261, 283->286, 309->307, 325, 355
+core\management\commands\wait_for_db.py      20      4      2      1  77.27%   27-30
+core\middleware.py                           12      0      0      0 100.00%
+core\models.py                              339     36     40     13  86.54%   26, 32, 43-46, 97->99, 144, 148, 167, 190, 248, 250, 254-255, 278-279, 283-284, 286->291, 289, 291->296, 294, 297, 306-308, 390, 394, 419, 446, 466, 486, 507, 529, 555, 579, 583-584
+core\parallel_utils.py                       17      0      2      0 100.00%
+core\signals.py                              10      0      2      0 100.00%
+core\statistics.py                           38      5     12      2  82.00%   86-90, 99
+core\timezone_utils.py                       62      4     20      6  87.80%   25->27, 59->64, 61->64, 84, 95, 97, 114
+core\urls.py                                  5      0      0      0 100.00%
+core\vacancy_application.py                  46      0      6      0 100.00%
+core\validators.py                           14      0      6      0 100.00%
+core\views.py                               446     52    132     31  84.60%   84, 182-183, 255-257, 284-285, 299, 327, 339-341, 362-363, 386, 388, 447-450, 466->468, 472-473, 490-491, 516-517, 534-535, 550, 580-581, 595-596, 615-617, 647, 677, 684-685, 744, 764, 794-795, 800->803, 829-830, 832->847, 861-875
+--------------------------------------------------------------------------------------
+TOTAL                                      1777    161    426     97  87.65%
+====================== 20 passed, 20 warnings in 41.89s =======================

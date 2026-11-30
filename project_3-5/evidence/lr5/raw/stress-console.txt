@@ -1,0 +1,41 @@
+[2026-11-24 17:16:10,519] DESKTOP-81JL965/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-24 17:16:10,525] DESKTOP-81JL965/INFO/locust.runners: Shape test starting.
+[2026-11-24 17:16:10,527] DESKTOP-81JL965/INFO/locust.runners: Shape worker starting
+[2026-11-24 17:16:10,528] DESKTOP-81JL965/INFO/locust.runners: Shape test updating to 20 users at 5.00 spawn rate
+[2026-11-24 17:16:10,528] DESKTOP-81JL965/INFO/locust.runners: Ramping to 20 users at a rate of 5.00 per second
+[2026-11-24 17:16:14,236] DESKTOP-81JL965/INFO/locust.runners: All users spawned: {"RealtyVisitor": 20} (20 total users)
+[2026-11-24 17:17:11,496] DESKTOP-81JL965/INFO/locust.runners: Shape test updating to 40 users at 5.00 spawn rate
+[2026-11-24 17:17:11,499] DESKTOP-81JL965/INFO/locust.runners: Ramping to 40 users at a rate of 5.00 per second
+[2026-11-24 17:17:14,522] DESKTOP-81JL965/INFO/locust.runners: All users spawned: {"RealtyVisitor": 40} (40 total users)
+[2026-11-24 17:18:11,502] DESKTOP-81JL965/INFO/locust.runners: Shape test updating to 60 users at 5.00 spawn rate
+[2026-11-24 17:18:11,503] DESKTOP-81JL965/INFO/locust.runners: Ramping to 60 users at a rate of 5.00 per second
+[2026-11-24 17:18:14,521] DESKTOP-81JL965/INFO/locust.runners: All users spawned: {"RealtyVisitor": 60} (60 total users)
+[2026-11-24 17:19:10,945] DESKTOP-81JL965/INFO/locust.runners: Shape test updating to 80 users at 5.00 spawn rate
+[2026-11-24 17:19:10,952] DESKTOP-81JL965/INFO/locust.runners: Ramping to 80 users at a rate of 5.00 per second
+[2026-11-24 17:19:14,158] DESKTOP-81JL965/INFO/locust.runners: All users spawned: {"RealtyVisitor": 80} (80 total users)
+[2026-11-24 17:20:10,759] DESKTOP-81JL965/INFO/locust.runners: Shape test updating to 1 users at 10.00 spawn rate
+[2026-11-24 17:20:10,760] DESKTOP-81JL965/INFO/locust.runners: Ramping to 1 users at a rate of 10.00 per second
+[2026-11-24 17:20:17,818] DESKTOP-81JL965/INFO/locust.runners: All users spawned: {"RealtyVisitor": 1} (1 total users)
+[2026-11-24 17:21:11,395] DESKTOP-81JL965/INFO/locust.runners: Shape test updating to 1 users at 1.00 spawn rate
+[2026-11-24 17:21:11,401] DESKTOP-81JL965/INFO/locust.runners: Ramping to 1 users at a rate of 1.00 per second
+[2026-11-24 17:21:11,402] DESKTOP-81JL965/INFO/locust.runners: All users spawned: {"RealtyVisitor": 1} (1 total users)
+[2026-11-24 17:22:11,555] DESKTOP-81JL965/INFO/locust.runners: Shape test stopping
+[2026-11-24 17:22:12,588] DESKTOP-81JL965/INFO/locust.main: Shape test completed, shutting down
+[2026-11-24 17:22:12,590] DESKTOP-81JL965/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /catalog/                                                                   3803     0(0.00%) |    214      15    7057     51 |   10.54        0.00
+GET      GET /properties/                                                                1088     0(0.00%) |    390      26    5385    100 |    3.01        0.00
+GET      GET /vacancies/                                                                  533     0(0.00%) |    186       9    5169     27 |    1.48        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5424     0(0.00%) |    247       9    7057     55 |   15.03        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /catalog/                                                                          51     93    150    200    470    950   2100   3000   4500   7100   7100   3803
+GET      GET /properties/                                                                      100    180    320    440   1000   2000   3300   4300   5400   5400   5400   1088
+GET      GET /vacancies/                                                                        27     46     63     90    380    890   2300   3100   5200   5200   5200    533
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             55    100    160    230    570   1200   2500   3400   4900   7100   7100   5424
+

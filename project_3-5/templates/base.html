@@ -1,0 +1,108 @@
+{% load static %}
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="homeFULL — агентство недвижимости: покупка, продажа и сопровождение сделок.">
+    <meta name="keywords" content="homeFULL, недвижимость, квартира, дом, риэлтер">
+    <meta name="author" content="homeFULL">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/png" href="{% static 'img/icon.png' %}">
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Marck+Script&amp;display=swap" rel="stylesheet">
+    <!-- Рабочие CSS-файлы ЛР2; Bootstrap и Tailwind не используются. -->
+    <link rel="stylesheet" href="{% static 'css/01-foundation.css' %}">
+    <link rel="stylesheet" href="{% static 'css/02-layout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/03-components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/04-pages.css' %}">
+    <link rel="stylesheet" href="{% static 'css/05-certificate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/06-animation.css' %}">
+    <link rel="stylesheet" href="{% static 'css/07-responsive.css' %}">
+    <title>{% block title %}homeFULL — недвижимость{% endblock %}</title>
+</head>
+<body class="site-page" id="top" data-project="lr2-css">
+    <a class="skip-link" href="#main-content" accesskey="m">К основному содержимому</a>
+
+    <header id="site-header" itemscope itemtype="https://schema.org/RealEstateAgent" itemid="urn:homefull:agency" itemref="agency-contacts">
+        <a class="site-logo" href="{% url 'home' %}" itemprop="url" title="На главную homeFULL">
+            <picture>
+                <source media="(max-width: 960px)" srcset="{% static 'img/source/logo_adapt.png' %}" type="image/png">
+                <img src="{% static 'img/source/logo.png' %}" itemprop="logo" alt="Логотип агентства недвижимости homeFULL" width="360" height="121" draggable="false">
+            </picture>
+        </a>
+
+        <!-- :hover меняет цвет и масштаб ТЕКСТА; активный раздел — aria-current. -->
+        <nav id="primary-navigation" aria-label="Основная навигация">
+            <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Главная</a>
+            <a href="{% url 'catalog' %}" {% if request.resolver_match.url_name == 'catalog' %}aria-current="page"{% endif %}>Каталог</a>
+            <a href="{% url 'cart' %}" {% if request.resolver_match.url_name == 'cart' %}aria-current="page"{% endif %}>Корзина</a>
+            <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>О компании</a>
+            <a href="{% url 'news' %}" {% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'news_detail' %}aria-current="page"{% endif %}>Новости</a>
+            <a href="{% url 'faq' %}" {% if request.resolver_match.url_name == 'faq' %}aria-current="page"{% endif %}>Словарь</a>
+            <a href="{% url 'contacts' %}" {% if request.resolver_match.url_name == 'contacts' %}aria-current="page"{% endif %}>Контакты</a>
+            <a href="{% url 'vacancies' %}" {% if request.resolver_match.url_name == 'vacancies' or request.resolver_match.url_name == 'vacancy_apply' %}aria-current="page"{% endif %}>Вакансии</a>
+            <a href="{% url 'reviews' %}" {% if request.resolver_match.url_name == 'reviews' %}aria-current="page"{% endif %}>Отзывы</a>
+            <a href="{% url 'promos' %}" {% if request.resolver_match.url_name == 'promos' %}aria-current="page"{% endif %}>Промокоды</a>
+            <a href="{% url 'privacy' %}" {% if request.resolver_match.url_name == 'privacy' %}aria-current="page"{% endif %}>Конфиденциальность</a>
+            <a href="{% url 'html_examples' %}" {% if request.resolver_match.url_name == 'html_examples' %}aria-current="page"{% endif %}>HTML-примеры</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Личный кабинет</a>
+                {% if user.is_superuser %}<a href="{% url 'admin:index' %}">Админ-панель</a>{% endif %}
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" title="Завершить сеанс">Выход</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>Вход</a>
+                <a href="{% url 'register' %}" {% if request.resolver_match.url_name == 'register' %}aria-current="page"{% endif %}>Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="page-layout">
+        <!-- Вертикальная навигация находится СЛЕВА на всех страницах. -->
+        <aside id="secondary-navigation" aria-label="Навигация по разделам">
+            <h2>Разделы</h2>
+            <ul>
+                <li><a href="{% url 'home' %}#advertising">Реклама</a></li>
+                <li><a href="{% url 'catalog' %}">Каталог</a></li>
+                <li><a href="{% url 'home' %}#latest-news">Последняя статья</a></li>
+                <li><a href="{% url 'home' %}#partners">Партнёры</a></li>
+                <li><a href="{% url 'about' %}#certificate">Сертификат</a></li>
+            </ul>
+        </aside>
+        <div class="page-content">
+            {% if messages %}
+                <section class="site-messages" aria-label="Сообщения сайта">
+                    <ul>{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>
+                </section>
+            {% endif %}
+            <main id="main-content" tabindex="-1">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    {% include 'includes/datetime_block.html' %}
+    <footer id="agency-contacts">
+        <hr>
+        <address>
+            <span itemprop="address">Республика Беларусь, г. Минск</span><br>
+            Телефон: <a href="tel:+375291234567">+375 (29) 123-45-67</a><br>
+            E-mail: <a href="mailto:homeFULL@gmail.com">homeFULL@gmail.com</a>
+        </address>
+        <p><small>Учебный проект. Лабораторные работы № 1 (HTML) и № 2 (CSS). <a href="#top">В начало страницы</a></small></p>
+    </footer>
+
+    <!-- По варианту 13 прелоадер расположен внизу и не использует JS. -->
+    <div class="preloader" role="status" aria-label="Демонстрация анимированного прелоадера">
+        <span class="preloader__dot" aria-hidden="true"></span>
+        <span class="preloader__dot" aria-hidden="true"></span>
+        <span class="preloader__dot" aria-hidden="true"></span>
+        <span>Прелоадер · CSS</span>
+    </div>
+</body>
+</html>

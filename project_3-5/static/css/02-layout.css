@@ -1,0 +1,310 @@
+/* 02. Шапка, закрепление навигации, колонки и главная страница */
+#site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: 166px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.1rem;
+    min-height: 76px;
+    padding: 0.5rem clamp(0.8rem, 2vw, 1.7rem);
+    border-bottom: 1px solid var(--border);
+    background: rgb(244 238 231 / 96%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+#site-header .site-logo {
+    display: block;
+    width: 166px;
+    justify-self: start;
+}
+
+#site-header .site-logo img {
+    width: 100%;
+    height: auto;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
+    transition: transform 280ms ease;
+}
+
+#site-header .site-logo:hover img {
+    transform: rotate(-2deg) scale(1.06);
+}
+
+#primary-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.85rem;
+    min-width: 0;
+}
+
+#primary-navigation > a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: var(--graphite);
+    font-size: 0.83rem;
+    font-weight: 700;
+    letter-spacing: 0.007em;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    transform-origin: center center;
+    transition: color 170ms ease, transform 170ms ease;
+}
+
+/* Посещённый URL определяет браузер, текущую страницу — Django. */
+#primary-navigation > a:link {
+    color: var(--graphite);
+}
+
+#primary-navigation > a:visited:not([aria-current='page']) {
+    color: #ac4d66;
+}
+
+#primary-navigation > a[aria-current='page'],
+#primary-navigation > a[aria-current='page']:visited {
+    color: #247759;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.55em;
+}
+
+#primary-navigation > a:hover,
+#primary-navigation > a:visited:hover,
+#primary-navigation > a:focus-visible,
+#primary-navigation > a:visited:focus-visible {
+    color: #257a5c;
+    transform: scale(1.13);
+}
+
+#primary-navigation > a:active,
+#primary-navigation > a:visited:active {
+    color: var(--coffee);
+}
+#primary-navigation > form { margin: 0; }
+#primary-navigation button { padding: 0.36rem 0.57rem; font-size: 0.73rem; }
+
+.skip-link {
+    position: fixed;
+    top: -110px;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.7rem 1rem;
+    background: var(--white);
+}
+.skip-link:focus { top: 0.6rem; }
+
+/* Вторая навигация действительно слева на каждой странице. */
+.page-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: clamp(1rem, 2.3vw, 2rem);
+    width: min(calc(100% - 2rem), 1400px);
+    margin: 0 auto;
+    align-items: start;
+}
+
+#secondary-navigation {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    margin-top: 1.1rem;
+    padding: 1.2rem 1rem;
+    border-left: 3px solid var(--mint);
+    background: var(--cream);
+}
+
+#secondary-navigation > h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.8rem;
+}
+
+#secondary-navigation > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#secondary-navigation a {
+    display: inline-block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.page-content { min-width: 0; }
+#main-content {
+    width: 100%;
+    min-height: 45vh;
+    padding: 1.25rem 0 2.7rem;
+}
+#main-content > section,
+#main-content > article > section { margin-bottom: 2rem; }
+#main-content > section[id] { scroll-margin-top: 110px; }
+.site-messages { padding-top: 0.6rem; }
+.site-messages ul { margin: 0; padding: 0.8rem 1rem; background: var(--mint-soft); }
+
+#agency-contacts,
+.datetime-info {
+    width: min(calc(100% - 2rem), 1400px);
+    margin: 0 auto;
+}
+#agency-contacts {
+    padding: 1.4rem 0 2rem;
+    color: var(--coffee);
+    font-size: 0.84rem;
+}
+#agency-contacts address { font-style: normal; line-height: 1.8; }
+#agency-contacts small { color: var(--coffee); }
+
+.hero-title {
+    max-width: 100%;
+    margin: 0 0 1.15rem;
+    font-size: clamp(2.6rem, 5.6vw, 5.5rem);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+}
+.hero-brand {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    margin-left: 0.08em;
+    font: 400 1.12em var(--font-script);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+.hero-brand::after {
+    position: absolute;
+    right: -1%;
+    bottom: 0.15em;
+    left: 9%;
+    z-index: -1;
+    height: 0.36em;
+    background: rgb(96 147 116 / 33%);
+    content: '';
+    transform: translate(0.05em, 0.1em) rotate(-1.5deg);
+}
+
+/* Баннер целиком виден: никаких cover и обрезания. */
+#advertising {
+    padding: clamp(1.8rem, 4vw, 3.4rem) clamp(1rem, 3vw, 2rem);
+    background: var(--sand);
+}
+#advertising > h2 { font-size: 1.65rem; }
+#advertising figure { max-width: 780px; margin: 0 auto; }
+#advertising picture,
+#advertising img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+#advertising img { object-fit: contain; }
+#advertising figcaption { margin-top: 0.7rem; color: var(--espresso); }
+
+#partners {
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--white);
+}
+#latest-news {
+    position: relative;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    background: var(--espresso);
+    color: var(--white);
+}
+#latest-news h2,
+#latest-news h3,
+#latest-news a { color: var(--white); }
+#latest-news > article { max-width: 760px; }
+#latest-news p[itemprop='description'] {
+    max-width: 60ch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#latest-news img { width: 100%; max-height: 190px; object-fit: cover; }
+#latest-news > article > p:last-child {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 0.7rem;
+}
+
+#partners tbody td[headers*='partner-logo'] { width: 150px; text-align: center; }
+#partners tbody td[headers*='partner-logo'] img {
+    width: 104px;
+    height: 104px;
+    margin: auto;
+    padding: 0.5rem;
+    border: 1px solid var(--taupe);
+    border-radius: 50%;
+    background: var(--cream);
+    box-shadow: 0 9px 20px rgb(41 34 28 / 13%);
+    object-fit: contain;
+}
+#partners tbody tr > th:first-child { font: 600 1.3rem var(--font-display); }
+
+.about-page > header { padding: 1.4rem 2rem; background: var(--sand); }
+.about-page > section {
+    padding: clamp(1.15rem, 3vw, 2.4rem);
+    background: var(--white);
+}
+.about-page > section:nth-of-type(even) { background: var(--cream); }
+.about-page__intro {
+    display: grid;
+    grid-template-columns: minmax(150px, 270px) 1fr;
+    gap: 1.35rem;
+    align-items: center;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.about-page__intro > img { width: 100%; max-height: 190px; object-fit: contain; }
+.about-page__intro img { transition: transform 280ms ease; transform-origin: center; }
+.about-page__intro img:hover { transform: rotate(-3deg) scale(1.06); }
+.about-page__intro > blockquote {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--coffee);
+    font-style: italic;
+}
+#history-title + ol { padding-left: 1.5rem; }
+#history-title + ol li { padding: 0.36rem 0.65rem; border-left: 2px solid var(--taupe); }
+#history-title + ol li::marker { color: var(--mint); font-weight: 700; }
+#history-title + ol li:first-child { border-left-color: var(--mint); }
+#history-title + ol time {
+    display: inline;
+    margin-right: 0.85em;
+    color: var(--coffee);
+    font: 600 1.15rem var(--font-display);
+    letter-spacing: 0.018em;
+    text-transform: capitalize;
+}
+
+#history-title + ol .history-event {
+    font-family: var(--font-body);
+}
+
+.datetime-info { padding: 1rem 0; color: var(--coffee); font-size: 0.83rem; }
+.calendar-text {
+    display: inline-block;
+    min-width: min(100%, 310px);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    font: 0.8rem / 1.45 ui-monospace, Consolas, monospace;
+}

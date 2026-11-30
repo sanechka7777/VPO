@@ -1,0 +1,5 @@
+# Дополнительные зависимости только для лабораторной №2.
+# Библиотеки Django, requests и matplotlib уже входят в исходный requirements.txt.
+pytest==9.1.1
+pytest-django==4.14.0
+pytest-cov==7.1.0

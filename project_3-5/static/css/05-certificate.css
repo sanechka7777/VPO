@@ -1,0 +1,262 @@
+/* 05. Сертификат: SVG-рамка, градиент, слои и CSS-декор. */
+#certificate {
+    scroll-margin-top: 110px;
+}
+
+.certificate {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 408px);
+    margin: 1.25rem auto;
+    padding: 0.95rem 1.25rem 0.8rem;
+    border: 14px solid transparent;
+    border-image-source: url('../img/certificate-border.svg');
+    border-image-slice: 62;
+    border-image-width: 14px;
+    border-image-repeat: stretch;
+    -webkit-border-image: url('../img/certificate-border.svg') 62 / 14px stretch;
+    background-color: #fcf8f1;
+    background-image:
+        url('../img/certificate-waves.svg'),
+        linear-gradient(135deg, #fffdfa 0%, #f4e7da 100%);
+    background-position: center 47%, center;
+    background-repeat: no-repeat;
+    background-size: 94% auto, cover;
+    box-shadow: 0 13px 29px rgb(40 30 25 / 12%);
+    color: #30231e;
+    font-family: var(--font-display);
+    text-align: center;
+}
+
+/* Полупрозрачная подложка отделена от текста по z-index. */
+.certificate::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(ellipse at 52% 52%, rgb(244 216 190 / 25%), transparent 68%);
+    content: '';
+    pointer-events: none;
+}
+
+.certificate > * {
+    position: relative;
+    z-index: 1;
+}
+
+.certificate__eyebrow {
+    margin: 0;
+    font-size: 0.56rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+}
+
+.certificate__ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 62%;
+    height: 10px;
+    margin: 0.45rem auto 0.55rem;
+}
+
+.certificate__ornament::before,
+.certificate__ornament::after {
+    display: block;
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #d0783d);
+    content: '';
+}
+
+.certificate__ornament::after {
+    background: linear-gradient(90deg, #d0783d, transparent);
+}
+
+.certificate__ornament {
+    background:
+        linear-gradient(45deg, #df782a 50%, transparent 50%) center / 8px 8px no-repeat;
+}
+
+.certificate__authority {
+    margin: 0 0 0.45rem;
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.07;
+    text-transform: uppercase;
+}
+
+.certificate__title {
+    margin: 0;
+    color: #cd6526;
+    font-size: clamp(1.7rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.certificate__subtitle {
+    margin: 0.15rem 0 0.5rem;
+    font-size: 1.06rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.certificate__place {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.certificate__place > time {
+    white-space: nowrap;
+}
+
+.certificate__organization {
+    margin: 0 0 0.4rem;
+    font-size: 1.27rem;
+    font-weight: 700;
+    line-height: 1.02;
+}
+
+.certificate__organization p {
+    margin: 0;
+}
+
+.certificate__organization-name {
+    margin-top: 0.2rem !important;
+    color: #956039;
+    font-size: 1.35em;
+}
+
+.certificate__unp {
+    margin: 0.35rem 0 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.certificate__registration {
+    display: inline-block;
+    margin: 0 0 0.85rem;
+    padding: 0 0 0.3rem;
+    border-bottom: 1px solid #b88751;
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.certificate__registration strong {
+    color: #d56f21;
+    font-size: 1.15em;
+}
+
+.certificate__registration small {
+    font-size: 0.58em;
+}
+
+/* Две нижние колонки; разделитель через border-left. */
+.certificate__footer {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr;
+    gap: 0.9rem;
+    align-items: start;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #b88751;
+    text-align: left;
+}
+
+.certificate__signer {
+    position: relative;
+    min-height: 100px;
+}
+
+.certificate__signer-name {
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.certificate__signer-position {
+    margin: 0;
+    font: 0.59rem / 1.35 var(--font-body);
+}
+
+.certificate__signature {
+    display: block;
+    width: 128px;
+    height: 75px;
+    margin: 0.05rem 0 0;
+    object-fit: fill;
+    transform: rotate(-6deg);
+    transform-origin: center;
+}
+
+.certificate__seal {
+    position: absolute;
+    bottom: 0;
+    left: 0.15rem;
+    z-index: 2;
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid #ac6e48;
+    border-radius: 2px;
+    background: rgb(255 250 245 / 73%);
+    color: #8f5535;
+    font: 700 0.64rem / 1.3 var(--font-body);
+    transform: rotate(-8deg);
+}
+
+.certificate__contacts {
+    padding-left: 0.65rem;
+    border-left: 1px solid #b88751;
+    font: 0.59rem / 1.42 var(--font-body);
+    overflow-wrap: anywhere;
+}
+
+.certificate__contacts p {
+    margin: 0 0 0.2rem;
+}
+
+.certificate__contacts strong {
+    font-weight: 700;
+}
+
+.certificate__caption {
+    display: block;
+    margin: 0.45rem 0 0;
+    color: #9a5d48;
+    font: 700 0.53rem / 1.4 var(--font-body);
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+/* Исходный текст из БД можно раскрыть; полосы прокрутки нет. */
+.certificate-source {
+    max-width: 600px;
+    margin: 1.2rem auto;
+    background: var(--white);
+}
+
+.certificate-source > p {
+    margin-top: 0.85rem;
+    font-size: 0.83rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* При наведении штамп коротко поворачивается, без JavaScript. */
+.certificate:hover .certificate__seal {
+    animation: certificate-seal 900ms ease-in-out 1;
+}
+
+@keyframes certificate-seal {
+    0%, 100% { transform: rotate(-8deg) scale(1); }
+    55% { transform: rotate(-1deg) scale(1.07); }
+}

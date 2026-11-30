@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Главная — homeFULL{% endblock %}
+
+{% block content %}
+<h1 class="hero-title">Агентство недвижимости <span class="hero-brand" translate="no">homefull</span></h1>
+<!-- Анимация варианта 13: все фигуры — HTML + CSS, ни одной картинки -->
+<section class="scene-section" id="home-animation" aria-labelledby="scene-heading">
+    <h2 id="scene-heading">Место, где хочется остаться</h2>
+    <p class="eyebrow">Надёжность, которую видно в деталях</p>
+    <div class="scene" role="img" aria-label="Анимированный дом: свет в окнах загорается по очереди, облака плывут, дверь открывается, деревья остаются неподвижными">
+        <span class="scene__sun" aria-hidden="true"></span>
+        <span class="scene__cloud scene__cloud--one" aria-hidden="true"></span>
+        <span class="scene__cloud scene__cloud--two" aria-hidden="true"></span>
+        <span class="scene__cloud scene__cloud--three" aria-hidden="true"></span>
+        <span class="scene__tree scene__tree--left" aria-hidden="true"></span>
+        <span class="scene__tree scene__tree--left-far" aria-hidden="true"></span>
+        <span class="scene__tree scene__tree--right" aria-hidden="true"></span>
+        <span class="scene__tree scene__tree--right-far" aria-hidden="true"></span>
+        <div class="scene__house" aria-hidden="true">
+            <div class="scene__chimney"></div>
+            <div class="scene__roof"></div>
+            <div class="scene__building">
+                <div class="scene__attic"></div>
+                <div class="scene__window scene__window--one"></div>
+                <div class="scene__window scene__window--two"></div>
+                <div class="scene__window scene__window--three"></div>
+                <div class="scene__window scene__window--four"></div>
+                <div class="scene__doorway">
+                    <span class="scene__door"></span>
+                    <span class="scene__step"></span>
+                </div>
+            </div>
+        </div>
+        <span class="scene__path" aria-hidden="true"></span>
+        <span class="scene__bush scene__bush--left" aria-hidden="true"></span>
+        <span class="scene__bush scene__bush--right" aria-hidden="true"></span>
+        <div class="scene__ground" aria-hidden="true"></div>
+    </div>
+    <p class="scene__slogan"><strong>homefull</strong> — качество и надежность</p>
+</section>
+
+
+
+<section
+    id="advertising"
+    aria-labelledby="advertising-title"
+>
+    <h2 id="advertising-title">Реклама компании</h2>
+
+    <figure>
+        <picture>
+            <source
+                media="(max-width: 960px)"
+                srcset="{% static 'img/source/ad_adapt.png' %}"
+                type="image/png"
+            >
+            <img
+                src="{% static 'img/source/ad.png' %}"
+                width="680"
+                height="360"
+                alt="Рекламный баннер агентства недвижимости homeFULL"
+                style="max-width: 100%; height: auto;"
+            >
+        </picture>
+
+        <figcaption>
+            Покупка, продажа и аренда недвижимости с homeFULL.
+        </figcaption>
+    </figure>
+</section>
+
+
+<section
+    id="latest-news"
+    aria-labelledby="latest-news-title"
+>
+    <h2 id="latest-news-title">
+        Последняя опубликованная статья
+    </h2>
+
+    {% if latest_news %}
+        <article
+            itemscope
+            itemtype="https://schema.org/NewsArticle"
+        >
+            <h3 itemprop="headline">
+                <a href="{% url 'news_detail' latest_news.pk %}">
+                    {{ latest_news.title }}
+                </a>
+            </h3>
+
+            <p itemprop="description">
+                {{ latest_news.summary }}
+            </p>
+
+            {% if latest_news.image %}
+                {% include "includes/responsive_image.html" with src=latest_news.image.url alt=latest_news.title width="360" itemprop="image" %}
+            {% endif %}
+
+            <p>
+                Опубликовано:
+                <time
+                    itemprop="datePublished"
+                    datetime="{{ latest_news.published_at|date:'c' }}"
+                >
+                    {{ latest_news.published_at|date:"d.m.Y H:i" }}
+                </time>
+            </p>
+
+            <p>
+                <a href="{% url 'news_detail' latest_news.pk %}">
+                    Читать далее
+                </a>
+            </p>
+        </article>
+    {% else %}
+        <p>Опубликованных статей нет.</p>
+    {% endif %}
+</section>
+
+<section
+    id="partners"
+    aria-labelledby="partners-title"
+>
+    <h2 id="partners-title">Компании-партнёры</h2>
+
+    <table>
+        <caption>
+            Партнёры агентства недвижимости homeFULL
+        </caption>
+
+        <thead>
+            <tr>
+                <th id="partner-name">Компания</th>
+                <th id="partner-logo">Логотип</th>
+                <th id="partner-info">Информация</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for partner in partners %}
+                <tr>
+                    <th
+                        id="partner-{{ partner.pk }}"
+                        scope="row"
+                    >
+                        {{ partner.name }}
+                    </th>
+
+                    <td
+                        headers="
+                            partner-logo
+                            partner-{{ partner.pk }}
+                        "
+                    >
+                        {% if partner.website %}
+                            <a
+                                href="{{ partner.website }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Официальный сайт {{ partner.name }}"
+                            >
+                        {% endif %}
+
+                        {% if partner.logo %}
+                            {% include "includes/responsive_image.html" with src=partner.logo.url alt=partner.name width="180" %}
+                        {% else %}
+                            {% static 'img/default_company.svg' as default_partner %}
+                            {% include "includes/responsive_image.html" with src=default_partner alt="Логотип партнёра не загружен" width="180" %}
+                        {% endif %}
+
+                        {% if partner.website %}
+                            </a>
+                        {% endif %}
+                    </td>
+
+                    <td
+                        headers="
+                            partner-info
+                            partner-{{ partner.pk }}
+                        "
+                    >
+                        {{ partner.description }}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">
+                        Партнёры пока не добавлены.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section aria-labelledby="api-title">
+    <h2 id="api-title">
+        Дополнительные функции проекта ЛР5
+    </h2>
+
+    <form method="get">
+        <label for="weather-city">
+            Город:
+        </label>
+
+        <input
+            id="weather-city"
+            name="city"
+            value="{{ weather_city }}"
+            placeholder="Minsk"
+        >
+
+        <button type="submit">
+            Обновить погоду
+        </button>
+    </form>
+
+    <p>
+        <strong>Погода:</strong>
+        {{ widgets.weather.city }}:
+        {{ widgets.weather.temp }} °C,
+        {{ widgets.weather.description }}
+    </p>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{
+  "edge": "158.0.4370.33",
+  "zoom_ratio": 2,
+  "width_100": 1280,
+  "width_200": 640,
+  "measurements": {
+    "zoom-catalog": {
+      "viewport": 640,
+      "document": 640
+    },
+    "zoom-properties": {
+      "viewport": 640,
+      "document": 640
+    },
+    "zoom-vacancies": {
+      "viewport": 640,
+      "document": 640
+    },
+    "zoom-application": {
+      "viewport": 640,
+      "document": 640
+    },
+    "mobile-375-catalog": {
+      "viewport": 375,
+      "document": 375,
+      "touch": 1
+    },
+    "mobile-375-properties": {
+      "viewport": 375,
+      "document": 375,
+      "touch": 1
+    },
+    "mobile-375-vacancies": {
+      "viewport": 375,
+      "document": 375,
+      "touch": 1
+    },
+    "mobile-375-application": {
+      "viewport": 375,
+      "document": 375,
+      "touch": 1
+    },
+    "mobile-768-catalog": {
+      "viewport": 768,
+      "document": 768,
+      "touch": 1
+    },
+    "mobile-768-properties": {
+      "viewport": 768,
+      "document": 768,
+      "touch": 1
+    },
+    "mobile-768-vacancies": {
+      "viewport": 768,
+      "document": 768,
+      "touch": 1
+    },
+    "mobile-768-application": {
+      "viewport": 768,
+      "document": 768,
+      "touch": 1
+    }
+  }
+}

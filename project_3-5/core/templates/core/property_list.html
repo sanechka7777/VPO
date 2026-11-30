@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Объекты{% endblock %}
+{% block content %}
+<h2>Объекты недвижимости</h2>
+
+<form method="get">
+    <input name="q" placeholder="Поиск" value="{{ request.GET.q }}">
+    <select name="sort">
+        <option value="title" {% if request.GET.sort == 'title' or not request.GET.sort %}selected{% endif %}>Название А-Я</option>
+        <option value="-title" {% if request.GET.sort == '-title' %}selected{% endif %}>Название Я-А</option>
+        <option value="-price" {% if request.GET.sort == '-price' %}selected{% endif %}>Цена ↓</option>
+        <option value="price" {% if request.GET.sort == 'price' %}selected{% endif %}>Цена ↑</option>
+    </select>
+    <button type="submit">Найти</button>
+</form>
+
+{% if can_create %}
+    <p><a href="{% url 'property_create' %}">Создать объект</a></p>
+{% endif %}
+
+<ul class="property-grid">
+{% for p in properties %}
+<li>
+    <article class="property-card">
+        {% with first_gallery=p.gallery_images.first %}
+            {% if first_gallery %}
+                {% include "includes/responsive_image.html" with src=first_gallery.image.url alt=p.title width="420" %}
+            {% elif p.image %}
+                {% include "includes/responsive_image.html" with src=p.image.url alt=p.title width="420" %}
+            {% else %}
+                {% static 'img/default_property.svg' as default_property %}
+                {% include "includes/responsive_image.html" with src=default_property alt="Нет фото" width="420" %}
+            {% endif %}
+        {% endwith %}
+
+        <h3><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></h3>
+        <p>{{ p.price }} BYN — {{ p.category.name }}</p>
+
+        <p>
+            {% if p.has_sale or not p.is_active %}
+                <strong>Продан / недоступен для покупки</strong>
+            {% else %}
+                <strong>Доступен для покупки</strong>
+            {% endif %}
+        </p>
+
+        {% if p.id in editable_property_ids %}
+            <p>
+                <a href="{% url 'property_update' p.pk %}">Изменить</a>
+                |
+                <a href="{% url 'property_delete' p.pk %}">Удалить</a>
+            </p>
+        {% endif %}
+        <a class="button-link" href="{% url 'property_detail' p.pk %}">Смотреть объект</a>
+    </article>
+</li>
+{% empty %}
+<li>Нет объектов</li>
+{% endfor %}
+</ul>
+{% endblock %}

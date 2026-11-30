@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="26" time="271.000" timestamp="2026-11-24T19:02:24.284854+03:00" hostname="DESKTOP-81JL965"><testcase classname="ui_tests.test_lr3_evidence" name="test_tc010_hidden_property" time="14.040" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc043_active_vacancies" time="2.385" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc045_application_fields" time="2.759" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc009_active_catalog_only" time="2.860" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc012_catalog_handles_invalid_sort_and_price" time="2.266" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc044_cyrillic_search" time="2.688" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc046_closed_vacancy_form_unavailable" time="2.077" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc048_application_requires_consent" time="18.404"><failure message="playwright._impl._errors.TimeoutError: Locator.click: Timeout 8000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;.vacancy-list li&quot;).filter(has_text=&quot;Вакансия 1&quot;).get_by_role(&quot;link&quot;, name=&quot;Откликнуться&quot;)&#10;    - locator resolved to &lt;a class=&quot;button-link&quot; href=&quot;/vacancies/7/apply/&quot;&gt;Откликнуться&lt;/a&gt;&#10;  - attempting click action&#10;    - waiting for element to be visible, enabled and stable&#10;    - element is visible, enabled and stable&#10;    - scrolling into view if needed&#10;    - done scrolling&#10;    - performing click action">page = &lt;Page url='http://localhost:60123/vacancies/'&gt;
+live_server = &lt;LiveServer listening at http://localhost:60123&gt;
+make_vacancy = &lt;function make_vacancy.&lt;locals&gt;.factory at 0x000001F3E9C25620&gt;
+
+    def test_tc048_application_requires_consent(page, live_server, make_vacancy):
+        vacancy = make_vacancy()
+        vacancies = VacanciesPage(page, live_server.url)
+        vacancies.open()
+&gt;       vacancies.apply_for(vacancy.title)
+
+ui_tests\test_lr3_evidence.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+ui_tests\pages.py:30: in apply_for
+    card.get_by_role('link', name='Откликнуться').click()
+venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl.utils.zones.Zone object at 0x000001F3E9AC4780&gt;
+func = &lt;function ChannelOwner._wrap_api_call.&lt;locals&gt;.finish.&lt;locals&gt;.&lt;lambda&gt; at 0x000001F3E9C26160&gt;
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -&gt; R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+&gt;           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.TimeoutError: Locator.click: Timeout 8000ms exceeded.
+E           Call log:
+E             - waiting for locator(".vacancy-list li").filter(has_text="Вакансия 1").get_by_role("link", name="Откликнуться")
+E               - locator resolved to &lt;a class="button-link" href="/vacancies/7/apply/"&gt;Откликнуться&lt;/a&gt;
+E             - attempting click action
+E               - waiting for element to be visible, enabled and stable
+E               - element is visible, enabled and stable
+E               - scrolling into view if needed
+E               - done scrolling
+E               - performing click action
+
+venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: TimeoutError</failure></testcase><testcase classname="ui_tests.test_lr3_evidence" name="test_tc003_login_and_logout" time="16.530" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc004_wrong_password" time="14.375" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc047_guest_application" time="3.216" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc049_authenticated_application" time="11.039" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc051_application_letter_at_limit" time="5.021" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc052_invalid_application_email" time="3.272" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc007_assigned_employee_can_open_edit" time="11.364" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc013_property_detail_fields" time="1.951" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc014_missing_and_sold_properties" time="14.059" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc015_create_property_assigns_employee" time="9.371" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc016_reject_invalid_property_price" time="9.115" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc017_rename_property" time="9.951" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc019_property_soft_delete" time="8.530" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc021_restore_unsold_hidden_property" time="8.490" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc023_confirm_purchase_redirects" time="11.956" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc024_purchase_without_confirmation" time="12.368" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc025_purchase_creates_linked_sale" time="13.247" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc026_repeat_purchase_refused" time="57.895" /></testsuite></testsuites>

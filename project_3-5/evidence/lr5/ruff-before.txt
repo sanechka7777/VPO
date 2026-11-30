@@ -1,0 +1,15 @@
+core\admin.py:199:1: E402 Module level import not at top of file
+core\validators.py:8:22: F401 [*] `datetime.date` imported but unused
+verification_tests\conftest.py:9:62: F401 [*] `core.models.UserProfile` imported but unused
+verification_tests\test_integration_extra.py:4:27: F401 [*] `unittest.mock.Mock` imported but unused
+verification_tests\test_integration_extra.py:7:36: F401 [*] `django.core.exceptions.ValidationError` imported but unused
+verification_tests\test_integration_extra.py:9:25: F401 [*] `django.test.Client` imported but unused
+verification_tests\test_integration_extra.py:11:26: F401 [*] `django.utils.timezone` imported but unused
+verification_tests\test_integration_extra.py:15:35: F401 [*] `core.models.FAQEntry` imported but unused
+verification_tests\test_integration_http.py:8:27: F401 [*] `unittest.mock.Mock` imported but unused
+verification_tests\test_integration_properties.py:9:32: F401 [*] `core.models.Employee` imported but unused
+verification_tests\test_scenarios.py:129:5: F841 Local variable `response` is assigned to but never used
+verification_tests\test_unit.py:10:26: F401 [*] `django.utils.timezone` imported but unused
+verification_tests\test_unit.py:13:45: F401 [*] `core.forms.RegisterForm` imported but unused
+Found 13 errors.
+[*] 11 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

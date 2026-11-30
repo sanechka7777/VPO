@@ -1,0 +1,115 @@
+/* 04. Специальные разделы: вакансии, FAQ, отзывы, промокоды */
+.vacancy-list {
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+}
+
+.vacancy-list > li {
+    margin-bottom: 0.9rem;
+    padding: 1.1rem 1.35rem;
+    border-left: 3px solid var(--mint);
+    background: var(--white);
+    line-height: 1.75;
+}
+
+/* float: right; clear: both — именно вакансии по условию ЛР */
+.vacancy-list__salary {
+    float: right;
+    margin: 0 0 0.6rem 1.2rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--mint-soft);
+    color: var(--coffee);
+    font-weight: 700;
+}
+.vacancy-list__description { margin-top: 0.5rem; }
+.vacancy-list__description::after { display: block; clear: both; content: ''; }
+.vacancy-list > li::after { display: block; clear: both; content: ''; }
+
+.faq-page > article { margin: 0; }
+.faq-page details { transition: border-color 170ms ease, background-color 170ms ease; }
+.faq-page details:hover { border-color: var(--taupe); }
+.faq-page details[open] { background: var(--cream); }
+
+.policy-page,
+.review-list article,
+.promo-page,
+.html-examples {
+    padding: clamp(1rem, 3vw, 2.1rem);
+    border-radius: 9px;
+    background: var(--white);
+}
+
+.review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.review-list article { height: 100%; border: 1px solid var(--border); }
+.review-list article h3 { margin-bottom: 0.25rem; }
+.review-list article p[aria-label] { color: var(--coffee); letter-spacing: 0.15em; }
+
+.promo-page ul { margin: 0 0 1.7rem; padding: 0; list-style: none; }
+.promo-page li { margin-bottom: 0.4rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
+.promo-page li::before { content: '✦'; margin-right: 0.8rem; color: var(--mint); }
+.promo-page li:first-child { background: var(--mint-soft); }
+.promo-page li:last-child { border-bottom: 0; }
+
+.about-page pre { font: 600 0.89rem / 1.8 var(--font-body); }
+.about-page iframe,
+.about-page video { display: block; max-width: 100%; border: 0; background: var(--espresso); }
+
+/* Градиенты трёх типов — линейный, радиальный, конический */
+.css-gradient-demo { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1rem 0; }
+.css-gradient-demo > span {
+    display: inline-grid;
+    place-items: center;
+    width: 126px;
+    height: 92px;
+    padding: 0.4rem;
+    color: var(--espresso);
+    font-size: 0.67rem;
+    text-align: center;
+}
+.css-gradient-demo > span:nth-child(1) { background: linear-gradient(135deg, var(--white), var(--mint-soft)); }
+.css-gradient-demo > span:nth-child(2) { background: radial-gradient(circle, var(--white), var(--sand)); }
+.css-gradient-demo > span:nth-child(3) { background: conic-gradient(from 35deg, var(--cream), var(--mint-soft), var(--taupe), var(--cream)); }
+
+/* Absolute относительно .position-demo (position: relative) */
+.position-demo { position: relative; min-height: 105px; padding: 1.1rem; overflow: hidden; background: var(--cream); }
+.position-demo__label { position: absolute; top: 0.4rem; right: 0.7rem; color: var(--coffee); font-size: 0.77rem; }
+.position-demo__square { position: relative; left: 12px; display: inline-block; width: 29px; height: 29px; background: var(--mint); }
+.position-demo__note { display: inline-block; margin-left: 1.1rem; vertical-align: middle; }
+.css-showcase .css-invisible { visibility: hidden; }
+.css-showcase .css-removed { display: none; }
+
+/* Форма отклика — серверная, без JavaScript. */
+.vacancy-list > li h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.75rem;
+}
+.vacancy-list > li .button-link { margin-top: 0.55rem; }
+.vacancy-list > li:nth-child(2n) { background: var(--cream); }
+.vacancy-list > li:first-child { border-left-color: var(--coffee); }
+.vacancy-list > li:last-child { border-bottom: 1px solid var(--border); }
+.vacancy-application {
+    max-width: 760px;
+    padding: clamp(1.25rem, 3vw, 2.3rem);
+    background: var(--white);
+}
+.vacancy-application__form { max-width: 620px; }
+.vacancy-application__form .field { margin-bottom: 0.9rem; }
+.vacancy-application__form .field > label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+.vacancy-application__form .field > input,
+.vacancy-application__form .field > textarea {
+    display: block;
+    width: 100%;
+}
+.vacancy-application__form .consent-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin: 1rem 0;
+}
+.vacancy-application__form .secondary-link { margin-left: 1rem; }
+.vacancy-application__form .errorlist { color: #8f343d; }

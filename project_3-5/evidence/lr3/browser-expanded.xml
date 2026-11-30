@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="26" time="82.932" timestamp="2026-11-24T18:26:20.718145+03:00" hostname="DESKTOP-81JL965"><testcase classname="ui_tests.test_lr3_evidence" name="test_tc010_hidden_property" time="5.167" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc043_active_vacancies" time="0.702" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc045_application_fields" time="0.908" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc009_active_catalog_only" time="0.697" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc012_catalog_handles_invalid_sort_and_price" time="0.683" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc044_cyrillic_search" time="2.789"><failure message="AssertionError: Locator expected to be visible&#10;Actual value: None&#10;Error: element(s) not found &#10;Call log:&#10;  - Expect &quot;to_be_visible&quot; get_by_role(&quot;heading&quot;, name=&quot;Тестировщик&quot;, exact=True) with timeout 2000ms&#10;  - waiting for get_by_role(&quot;heading&quot;, name=&quot;Тестировщик&quot;, exact=True)&#10;&#10;Aria snapshot:&#10;- link &quot;К основному содержимому&quot;:&#10;  - /url: &quot;#main-content&quot;&#10;- banner:&#10;  - link &quot;Логотип агентства недвижимости homeFULL&quot;:&#10;    - /url: /&#10;    - img &quot;Логотип агентства недвижимости homeFULL&quot;&#10;  - navigation &quot;Основная навигация&quot;:&#10;    - link &quot;Главная&quot;:&#10;      - /url: /&#10;    - link &quot;Каталог&quot;:&#10;      - /url: /catalog/&#10;    - link &quot;Корзина&quot;:&#10;      - /url: /cart/&#10;    - link &quot;О компании&quot;:&#10;      - /url: /about/&#10;    - link &quot;Новости&quot;:&#10;      - /url: /news/&#10;    - link &quot;Словарь&quot;:&#10;      - /url: /faq/&#10;    - link &quot;Контакты&quot;:&#10;      - /url: /contacts/&#10;    - link &quot;Вакансии&quot;:&#10;      - /url: /vacancies/&#10;    - link &quot;Отзывы&quot;:&#10;      - /url: /reviews/&#10;    - link &quot;Промокоды&quot;:&#10;      - /url: /promos/&#10;    - link &quot;Конфиденциальность&quot;:&#10;      - /url: /privacy/&#10;    - link &quot;HTML-примеры&quot;:&#10;      - /url: /html-examples/&#10;    - link &quot;Вход&quot;:&#10;      - /url: /login/&#10;    - link &quot;Регистрация&quot;:&#10;      - /url: /register/&#10;- complementary &quot;Навигация по разделам&quot;:&#10;  - heading &quot;Разделы&quot; [level=2]&#10;  - list:&#10;    - listitem:&#10;      - link &quot;Реклама&quot;:&#10;        - /url: /#advertising&#10;    - listitem:&#10;      - link &quot;Каталог&quot;:&#10;        - /url: /catalog/&#10;    - listitem:&#10;      - link &quot;Последняя статья&quot;:&#10;        - /url: /#latest-news&#10;    - listitem:&#10;      - link &quot;Партнёры&quot;:&#10;        - /url: /#partners&#10;    - listitem:&#10;      - link &quot;Сертификат&quot;:&#10;        - /url: /about/#certificate&#10;- main:&#10;  - region &quot;Вакансии&quot;:&#10;    - heading &quot;Вакансии&quot; [level=1]&#10;    - text: Поиск&#10;    - searchbox &quot;Поиск&quot;: тести&#10;    - text: Сортировка&#10;    - combobox &quot;Сортировка&quot;:&#10;      - option &quot;Название А–Я&quot; [selected]&#10;      - option &quot;Название Я–А&quot;&#10;      - option &quot;Зарплата ↑&quot;&#10;      - option &quot;Зарплата ↓&quot;&#10;    - button &quot;Найти&quot;&#10;    - list:&#10;      - listitem: Нет вакансий.&#10;- paragraph:&#10;  - strong: &quot;Ваша таймзона:&quot;&#10;  - text: Europe/Minsk&#10;- paragraph:&#10;  - strong: &quot;Текущая дата/время (ваша зона):&quot;&#10;  - text: 24/11/2026 18:26&#10;- paragraph:&#10;  - strong: &quot;UTC:&quot;&#10;  - text: 24/11/2026 15:26&#10;- text: &quot;Календарь 11/2026 (таймзона: Europe/Minsk) November 2026 Mo Tu We Th Fr Sa Su 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30&quot;&#10;- contentinfo:&#10;  - separator&#10;  - text: &quot;Республика Беларусь, г. Минск Телефон:&quot;&#10;  - link &quot;+375 (29) 123-45-67&quot;:&#10;    - /url: tel:+375291234567&#10;  - text: &quot;E-mail:&quot;&#10;  - link &quot;homeFULL@gmail.com&quot;:&#10;    - /url: mailto:homeFULL@gmail.com&#10;  - paragraph:&#10;    - text: Учебный проект. Лабораторные работы № 1 (HTML) и № 2 (CSS).&#10;    - link &quot;В начало страницы&quot;:&#10;      - /url: &quot;#top&quot;&#10;- status &quot;Демонстрация анимированного прелоадера&quot;: Прелоадер · CSS">ui_tests\test_lr3_evidence.py:63: in test_tc044_cyrillic_search
+    expect(page.get_by_role('heading', name='Тестировщик', exact=True)).to_be_visible(timeout=2000)
+E   AssertionError: Locator expected to be visible
+E   Actual value: None
+E   Error: element(s) not found 
+E   Call log:
+E     - Expect "to_be_visible" get_by_role("heading", name="Тестировщик", exact=True) with timeout 2000ms
+E     - waiting for get_by_role("heading", name="Тестировщик", exact=True)
+E   
+E   Aria snapshot:
+E   - link "К основному содержимому":
+E     - /url: "#main-content"
+E   - banner:
+E     - link "Логотип агентства недвижимости homeFULL":
+E       - /url: /
+E       - img "Логотип агентства недвижимости homeFULL"
+E     - navigation "Основная навигация":
+E       - link "Главная":
+E         - /url: /
+E       - link "Каталог":
+E         - /url: /catalog/
+E       - link "Корзина":
+E         - /url: /cart/
+E       - link "О компании":
+E         - /url: /about/
+E       - link "Новости":
+E         - /url: /news/
+E       - link "Словарь":
+E         - /url: /faq/
+E       - link "Контакты":
+E         - /url: /contacts/
+E       - link "Вакансии":
+E         - /url: /vacancies/
+E       - link "Отзывы":
+E         - /url: /reviews/
+E       - link "Промокоды":
+E         - /url: /promos/
+E       - link "Конфиденциальность":
+E         - /url: /privacy/
+E       - link "HTML-примеры":
+E         - /url: /html-examples/
+E       - link "Вход":
+E         - /url: /login/
+E       - link "Регистрация":
+E         - /url: /register/
+E   - complementary "Навигация по разделам":
+E     - heading "Разделы" [level=2]
+E     - list:
+E       - listitem:
+E         - link "Реклама":
+E           - /url: /#advertising
+E       - listitem:
+E         - link "Каталог":
+E           - /url: /catalog/
+E       - listitem:
+E         - link "Последняя статья":
+E           - /url: /#latest-news
+E       - listitem:
+E         - link "Партнёры":
+E           - /url: /#partners
+E       - listitem:
+E         - link "Сертификат":
+E           - /url: /about/#certificate
+E   - main:
+E     - region "Вакансии":
+E       - heading "Вакансии" [level=1]
+E       - text: Поиск
+E       - searchbox "Поиск": тести
+E       - text: Сортировка
+E       - combobox "Сортировка":
+E         - option "Название А–Я" [selected]
+E         - option "Название Я–А"
+E         - option "Зарплата ↑"
+E         - option "Зарплата ↓"
+E       - button "Найти"
+E       - list:
+E         - listitem: Нет вакансий.
+E   - paragraph:
+E     - strong: "Ваша таймзона:"
+E     - text: Europe/Minsk
+E   - paragraph:
+E     - strong: "Текущая дата/время (ваша зона):"
+E     - text: 24/11/2026 18:26
+E   - paragraph:
+E     - strong: "UTC:"
+E     - text: 24/11/2026 15:26
+E   - text: "Календарь 11/2026 (таймзона: Europe/Minsk) November 2026 Mo Tu We Th Fr Sa Su 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30"
+E   - contentinfo:
+E     - separator
+E     - text: "Республика Беларусь, г. Минск Телефон:"
+E     - link "+375 (29) 123-45-67":
+E       - /url: tel:+375291234567
+E     - text: "E-mail:"
+E     - link "homeFULL@gmail.com":
+E       - /url: mailto:homeFULL@gmail.com
+E     - paragraph:
+E       - text: Учебный проект. Лабораторные работы № 1 (HTML) и № 2 (CSS).
+E       - link "В начало страницы":
+E         - /url: "#top"
+E   - status "Демонстрация анимированного прелоадера": Прелоадер · CSS</failure></testcase><testcase classname="ui_tests.test_lr3_evidence" name="test_tc046_closed_vacancy_form_unavailable" time="0.755" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc048_application_requires_consent" time="1.191" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc003_login_and_logout" time="3.813" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc004_wrong_password" time="2.763" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc047_guest_application" time="1.208" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc049_authenticated_application" time="3.421" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc051_application_letter_at_limit" time="1.400" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc052_invalid_application_email" time="1.554" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc007_assigned_employee_can_open_edit" time="3.840" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc013_property_detail_fields" time="0.848" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc014_missing_and_sold_properties" time="5.546" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc015_create_property_assigns_employee" time="3.922"><failure message="playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator(&quot;[name=\&quot;description\&quot;]&quot;) resolved to 2 elements:&#10;    1) &lt;meta name=&quot;description&quot; content=&quot;homeFULL — агентство недвижимости: покупка, продажа и сопровождение сделок.&quot;/&gt; aka locator(&quot;meta[name=\&quot;description\&quot;]&quot;)&#10;    2) &lt;textarea rows=&quot;4&quot; cols=&quot;40&quot; required=&quot;&quot; minlength=&quot;5&quot; name=&quot;description&quot; id=&quot;id_description&quot;&gt;&lt;/textarea&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Description:&quot;)&#10;&#10;Call log:&#10;  - waiting for locator(&quot;[name=\&quot;description\&quot;]&quot;)">ui_tests\test_lr3_evidence.py:188: in test_tc015_create_property_assigns_employee
+    page.locator('[name="description"]').fill('Подробное тестовое описание')
+venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator("[name=\"description\"]") resolved to 2 elements:
+E       1) &lt;meta name="description" content="homeFULL — агентство недвижимости: покупка, продажа и сопровождение сделок."/&gt; aka locator("meta[name=\"description\"]")
+E       2) &lt;textarea rows="4" cols="40" required="" minlength="5" name="description" id="id_description"&gt;&lt;/textarea&gt; aka get_by_role("textbox", name="Description:")
+E   
+E   Call log:
+E     - waiting for locator("[name=\"description\"]")</failure></testcase><testcase classname="ui_tests.test_lr3_evidence" name="test_tc016_reject_invalid_property_price" time="4.249"><failure message="playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator(&quot;[name=\&quot;description\&quot;]&quot;) resolved to 2 elements:&#10;    1) &lt;meta name=&quot;description&quot; content=&quot;homeFULL — агентство недвижимости: покупка, продажа и сопровождение сделок.&quot;/&gt; aka locator(&quot;meta[name=\&quot;description\&quot;]&quot;)&#10;    2) &lt;textarea rows=&quot;4&quot; cols=&quot;40&quot; required=&quot;&quot; minlength=&quot;5&quot; name=&quot;description&quot; id=&quot;id_description&quot;&gt;&lt;/textarea&gt; aka get_by_role(&quot;textbox&quot;, name=&quot;Description:&quot;)&#10;&#10;Call log:&#10;  - waiting for locator(&quot;[name=\&quot;description\&quot;]&quot;)">ui_tests\test_lr3_evidence.py:203: in test_tc016_reject_invalid_property_price
+    page.locator('[name="description"]').fill('Подробное тестовое описание')
+venv\Lib\site-packages\playwright\sync_api\_generated.py:11664: in fill
+    self._sync(
+venv\Lib\site-packages\playwright\_impl\locator.py:352: in fill
+    return await self._frame.fill(
+venv\Lib\site-packages\playwright\_impl\frame.py:736: in fill
+    return await self._channel.fill(
+venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator("[name=\"description\"]") resolved to 2 elements:
+E       1) &lt;meta name="description" content="homeFULL — агентство недвижимости: покупка, продажа и сопровождение сделок."/&gt; aka locator("meta[name=\"description\"]")
+E       2) &lt;textarea rows="4" cols="40" required="" minlength="5" name="description" id="id_description"&gt;&lt;/textarea&gt; aka get_by_role("textbox", name="Description:")
+E   
+E   Call log:
+E     - waiting for locator("[name=\"description\"]")</failure></testcase><testcase classname="ui_tests.test_lr3_evidence" name="test_tc017_rename_property" time="4.487" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc019_property_soft_delete" time="4.245" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc021_restore_unsold_hidden_property" time="4.399" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc023_confirm_purchase_redirects" time="5.545" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc024_purchase_without_confirmation" time="5.189" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc025_purchase_creates_linked_sale" time="5.215" /><testcase classname="ui_tests.test_lr3_evidence" name="test_tc026_repeat_purchase_refused" time="7.385" /></testsuite></testsuites>

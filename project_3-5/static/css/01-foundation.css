@@ -1,0 +1,345 @@
+/* 01. Палитра, шрифты, селекторы, текст, формы, таблицы */
+:root {
+    color-scheme: light;
+    --paper: #f3ede6;
+    --cream: #eae0d7;
+    --sand: #d9c7b9;
+    --taupe: #b99e90;
+    --coffee: #65493e;
+    --espresso: #2f2523;
+    --graphite: #242424;
+    --mint: #577e68;
+    --mint-soft: #d1e4d7;
+    --white: #fffdf9;
+    --border: #cbbbae;
+    --shadow: 0 14px 38px rgb(41 34 28 / 8%);
+    --font-body: 'Manrope', 'Segoe UI', sans-serif;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-script: 'Marck Script', 'Brush Script MT', cursive;
+    --content-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 130px;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--paper);
+    color: var(--graphite);
+    font: 400 0.95rem / 1.7 var(--font-body);
+    overflow-wrap: break-word;
+}
+
+body::selection,
+body *::selection {
+    background: var(--mint);
+    color: var(--white);
+}
+
+a {
+    color: var(--espresso);
+    text-underline-offset: 0.23em;
+    transition: color 180ms ease;
+}
+
+a:link {
+    color: var(--espresso);
+}
+
+a:visited {
+    color: #846679;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--mint);
+}
+
+a:active {
+    color: var(--coffee);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+input[type='submit'],
+input[type='button'] {
+    cursor: pointer;
+}
+
+button,
+.button-link {
+    display: inline-block;
+    padding: 0.73rem 1.2rem;
+    border: 1px solid var(--espresso);
+    border-radius: 0;
+    background: var(--espresso);
+    color: var(--white);
+    font-size: 0.77rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+button:hover,
+.button-link:hover {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.button-link:link,
+.button-link:visited { color: var(--white); }
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin: 0 0 0.7em;
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.9rem, 6vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 3.5vw, 3.45rem); }
+h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+p { margin: 0 0 1em; }
+small { font-size: 0.82rem; }
+
+img,
+video,
+iframe,
+svg {
+    max-width: 100%;
+}
+
+img {
+    display: block;
+    height: auto;
+}
+
+figure { margin: 0; }
+figcaption { margin-top: 0.45rem; color: var(--coffee); font-size: 0.8rem; }
+hr { border: 0; border-top: 1px solid var(--border); }
+
+/* Атрибуты: точное значение, префикс и суффикс */
+a[href^='tel:'],
+a[href^='mailto:'] {
+    white-space: normal;
+}
+
+a[href$='.pdf']::after {
+    content: ' ↗ PDF';
+    font-size: 0.72em;
+}
+
+input[type='search'] {
+    min-width: 170px;
+}
+
+/* Кавычки, псевдоэлементы и типографика */
+q:lang(ru) { quotes: '«' '»' '„' '“'; }
+q:lang(en) { quotes: '“' '”' '‘' '’'; }
+q::before { content: open-quote; }
+q::after { content: close-quote; }
+
+.reading-sample {
+    max-width: 75ch;
+    margin: 1rem 0;
+    padding: 0.9rem 1.1rem;
+    text-align: justify;
+    text-indent: 2rem;
+    line-height: 1.85;
+    letter-spacing: 0.025em;
+    word-spacing: 0.12em;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+}
+
+.reading-sample::first-letter {
+    float: left;
+    margin: 0.08em 0.1em 0 0;
+    color: var(--mint);
+    font-family: var(--font-display);
+    font-size: 3em;
+    line-height: 0.82;
+}
+
+.small-caps { font-variant: small-caps; letter-spacing: 0.1em; }
+.capitalize-words { text-transform: capitalize; }
+.eyebrow {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+}
+
+.feature-list { padding-left: 0; list-style: none; }
+.feature-list > li { padding: 0.25rem 0 0.25rem 1.4rem; }
+.feature-list > li::before {
+    content: '\2713';
+    display: inline-block;
+    width: 1.4rem;
+    margin-left: -1.4rem;
+    color: var(--mint);
+    font-weight: 800;
+}
+
+form:not(#primary-navigation form) {
+    max-width: 100%;
+}
+
+main form[method='get'] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0 0 1.5rem;
+}
+
+input:not([type='hidden']):not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+    max-width: 100%;
+    min-height: 42px;
+    padding: 0.56rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--white);
+    color: var(--graphite);
+}
+
+textarea { min-height: 110px; }
+input:enabled:hover,
+select:enabled:hover,
+textarea:enabled:hover { border-color: var(--taupe); }
+input:required { border-left: 3px solid var(--mint); background: #eff7f0; }
+input:in-range { border-bottom-color: var(--mint); }
+input:out-of-range { border: 2px solid #9b464a; }
+input:checked { accent-color: var(--mint); }
+
+/* Таблицы: одна граница, caption, чётные строки, пустые ячейки */
+table {
+    width: 100%;
+    max-width: 100%;
+    margin: 1.1rem 0;
+    border-collapse: collapse;
+    font-size: 0.87rem;
+}
+
+caption {
+    padding: 0.7rem;
+    color: var(--coffee);
+    font: 600 1.15rem var(--font-display);
+    text-align: left;
+    caption-side: top;
+}
+
+th,
+td {
+    padding: 0.85rem 0.9rem;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+thead th { background: var(--espresso); color: var(--white); }
+tbody tr:nth-child(even) { background: var(--cream); }
+tbody tr:first-child { border-top: 2px solid var(--taupe); }
+tbody tr:last-child { border-bottom: 2px solid var(--taupe); }
+td:empty { background: var(--mint-soft); }
+tfoot { font-weight: 700; background: var(--sand); }
+
+pre,
+code { overflow-wrap: anywhere; }
+pre {
+    max-width: 100%;
+    padding: 1rem;
+    overflow-x: auto;
+    border-left: 3px solid var(--mint);
+    background: var(--cream);
+    white-space: pre-wrap;
+}
+
+summary { cursor: pointer; font-weight: 600; }
+details {
+    margin-bottom: 0.8rem;
+    padding: 1.05rem 1.3rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+}
+details[open] { border-left: 3px solid var(--mint); }
+details > summary::marker { color: var(--mint); }
+details > p:first-of-type { margin-top: 0.8rem; }
+
+/* Первая буква новости остаётся на базовой линии одной строки. */
+.news-article__body > p:first-child {
+    text-indent: 1.7em;
+}
+.news-article__body > p:first-child::first-letter {
+    color: var(--mint);
+    font-family: var(--font-display);
+    font-size: 1.42em;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Состояния элементов формы показываются в HTML-примерах. */
+input:enabled,
+select:enabled,
+textarea:enabled {
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+.css-showcase input:disabled { background: #d9d0ca; }
+
+/* Дополнительные CSS-примеры в существующей вкладке HTML */
+.css-showcase {
+    padding: clamp(1.3rem, 4vw, 2.6rem);
+    background: var(--mint-soft);
+}
+.css-showcase__examples { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.css-showcase__examples > span {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    background: var(--white);
+}
+.css-showcase__examples > span:first-child { color: var(--mint); }
+.css-showcase__examples > span:last-child { font-variant: small-caps; }
+.css-showcase input { margin: 0.4rem; }
+.css-showcase label { display: inline-block; margin: 0.4rem; }

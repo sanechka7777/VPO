@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<h2>Каталог недвижимости</h2>
+<form method="get">
+    <input name="q" placeholder="Поиск" value="{{ request.GET.q }}">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}<option value="{{ c.id }}" {% if request.GET.category == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <input name="price_min" type="number" min="0" step="0.01" placeholder="Цена от" value="{{ request.GET.price_min }}">
+    <input name="price_max" type="number" min="0" step="0.01" placeholder="Цена до" value="{{ request.GET.price_max }}">
+    <select name="sort">
+        <option value="title" {% if request.GET.sort == 'title' or not request.GET.sort %}selected{% endif %}>А-Я</option>
+        <option value="-title" {% if request.GET.sort == '-title' %}selected{% endif %}>Я-А</option>
+        <option value="price" {% if request.GET.sort == 'price' %}selected{% endif %}>Цена ↑</option>
+        <option value="-price" {% if request.GET.sort == '-price' %}selected{% endif %}>Цена ↓</option>
+    </select>
+    <button type="submit">Применить</button>
+</form>
+
+<ul class="property-grid">
+{% for p in properties %}
+<li>
+    <article class="property-card">
+        {% if p.image %}
+            {% include "includes/responsive_image.html" with src=p.image.url alt=p.title width="280" %}
+        {% else %}
+            {% static 'img/default_property.svg' as default_property %}
+            {% include "includes/responsive_image.html" with src=default_property alt="Изображение объекта не выбрано" width="280" %}
+        {% endif %}
+
+        <h3><a href="{% url 'property_detail' p.pk %}">{{ p.title }}</a></h3>
+        <p>{{ p.price }} BYN ({{ p.category.name }})</p>
+        <a class="button-link" href="{% url 'property_detail' p.pk %}">Смотреть объект</a>
+    </article>
+</li>
+{% empty %}
+<li>Нет объектов</li>
+{% endfor %}
+</ul>
+{% endblock %}

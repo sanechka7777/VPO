@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}О компании — homeFULL{% endblock %}
+
+{% block content %}
+<article class="about-page"
+    itemscope
+    itemtype="https://schema.org/RealEstateAgent"
+>
+    <header>
+        <h1>О компании</h1>
+    </header>
+
+    {% if company %}
+        <section class="about-page__intro" aria-labelledby="company-info-title">
+            <h2 id="company-info-title" class="visually-hidden">
+                Агентство недвижимости homeFULL
+            </h2>
+
+            {% if company.logo %}
+                <img
+                    itemprop="logo"
+                    src="{{ company.logo.url }}"
+                    alt="Логотип агентства недвижимости homeFULL"
+                    width="360"
+                    height="121"
+                    loading="lazy"
+                >
+            {% else %}
+                <img
+                    itemprop="logo"
+                    src="{% static 'img/source/logo.png' %}"
+                    alt="Логотип агентства недвижимости homeFULL"
+                    width="360"
+                    height="121"
+                    loading="lazy"
+                >
+            {% endif %}
+
+            <p itemprop="description">
+                {{ company.about_text }}
+            </p>
+            <blockquote>
+                <q lang="ru">Дом — это больше, чем квадратные метры</q>.
+                <span lang="en"><q lang="en">Feel at home</q></span>.
+            </blockquote>
+        </section>
+
+        <section aria-labelledby="company-video-title">
+            <h2 id="company-video-title">
+                Видео о компании
+            </h2>
+
+            {% if company.video_url %}
+                    <iframe
+                        src="{{ company.video_url }}"
+                        width="560"
+                        height="315"
+                        title="Видео о компании homeFULL"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                        style="max-width: 100%;"
+                    ></iframe>
+            {% endif %}
+        </section>
+
+        <section aria-labelledby="history-title">
+            <h2 id="history-title">
+                История компании
+            </h2>
+
+            <ol>
+                {% for item in history %}
+                    <li>
+                        <time datetime="{{ item.year }}-{{ item.month|stringformat:'02d' }}">
+                            {{ item.get_month_display|lower }} {{ item.year }}
+                        </time>
+                        <span class="history-event">{{ item.event }}</span>
+                    </li>
+                {% empty %}
+                    <li>История пока не заполнена.</li>
+                {% endfor %}
+            </ol>
+        </section>
+
+        <section aria-labelledby="requisites-title">
+            <h2 id="requisites-title">
+                Реквизиты
+            </h2>
+
+            <pre>{{ company.requisites }}</pre>
+        </section>
+
+        <section
+            id="certificate"
+            aria-labelledby="certificate-title"
+        >
+            <h2 id="certificate-title">
+                Сертификат
+            </h2>
+
+            <!-- Графическая рамка SVG и узор подключены через CSS; подпись — PNG. -->
+            <div class="certificate" aria-label="Учебный макет свидетельства">
+                <div class="certificate__header">
+                    <p class="certificate__eyebrow">
+                        Сертификат о членстве в реестре риэлтерских агентств<br>
+                        Ассоциации рынка недвижимости
+                    </p>
+                    <span class="certificate__ornament" aria-hidden="true"></span>
+                    <p class="certificate__authority">
+                        Единый реестр риэлтерских<br>агентств
+                    </p>
+                    <h3 class="certificate__title">Свидетельство</h3>
+                    <p class="certificate__subtitle">о внесении сведений</p>
+                </div>
+
+                <div class="certificate__place">
+                    <span>г. Минск</span>
+                    <time datetime="2026-11-11">11 ноября 2026</time>
+                </div>
+
+                <div class="certificate__organization">
+                    <p>Общество с ограниченной<br>ответственностью</p>
+                    <p class="certificate__organization-name">«homeFULL»</p>
+                </div>
+
+                <p class="certificate__unp">УНП: учебный образец</p>
+                <p class="certificate__registration">
+                    Регистрационный номер:
+                    <strong>8241 <small>(образец)</small></strong>
+                </p>
+
+                <div class="certificate__footer">
+                    <div class="certificate__signer">
+                        <p class="certificate__signer-name">Пример подписи</p>
+                        <p class="certificate__signer-position">Образец оформления документа</p>
+                        <img
+                            class="certificate__signature"
+                            src="{% static 'img/certificate-signature.png' %}"
+                            alt="Декоративный образец рукописной подписи"
+                            width="145"
+                            height="95"
+                        >
+                        <span class="certificate__seal" aria-hidden="true">печать</span>
+                    </div>
+                    <div class="certificate__contacts">
+                        <p><strong>Ассоциация:</strong> Объединение риэлтеров</p>
+                        <p><strong>Адрес:</strong> 220030, г. Минск,<br>ул. Интернациональная, д. 36</p>
+                        <p><strong>Тел.:</strong> +375 (17) 269-45-67</p>
+                        <p><strong>E-mail:</strong> office@realtor-union.by</p>
+                    </div>
+                </div>
+
+                <small class="certificate__caption">
+                    Учебный макет · не является официальным документом
+                </small>
+            </div>
+
+            <!-- Поле исходной модели сохранено и доступно без внутренних прокруток. -->
+            {% if company.certificate_text %}
+                <details class="certificate-source">
+                    <summary>Текст сертификата из базы данных (учебный образец)</summary>
+                    <p>{{ company.certificate_text|linebreaksbr }}</p>
+                </details>
+            {% endif %}
+        </section>
+    {% else %}
+        <p>
+            Информация о компании не добавлена.
+        </p>
+    {% endif %}
+</article>
+{% endblock %}

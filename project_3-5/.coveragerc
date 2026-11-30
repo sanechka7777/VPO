@@ -1,0 +1,14 @@
+[run]
+branch = True
+source = core
+omit =
+    */migrations/*
+    */tests/*
+    */verification_tests/*
+    */__pycache__/*
+
+[report]
+precision = 2
+show_missing = True
+exclude_also =
+    if TYPE_CHECKING:

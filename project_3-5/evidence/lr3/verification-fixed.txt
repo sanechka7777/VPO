@@ -1,0 +1,124 @@
+........................................................................ [ 43%]
+..............................F......................................... [ 86%]
+......................                                                   [100%]
+================================== FAILURES ===================================
+_____ test_regression_duplicate_sale_must_be_forbidden_at_model_boundary ______
+
+sale_data = (<Property: ������ 1>, <Buyer: vpo_user_1>, <Employee: ����� 1>)
+
+    def test_regression_duplicate_sale_must_be_forbidden_at_model_boundary(sale_data):
+        prop, buyer, agent = sale_data
+        data = {'property': prop, 'buyer': buyer, 'employee': agent,
+                'amount': prop.price, 'sale_date': date(2026, 1, 1), 'contract_date': date(2026, 1, 1)}
+        Sale.objects.create(**data)
+        # ��������� ������� ����������: ��������� ������ ������ ���� ����������.
+        with pytest.raises(ValidationError):
+>           Sale.objects.create(**data)
+
+verification_tests\test_scenarios.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+venv\Lib\site-packages\django\db\models\manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv\Lib\site-packages\django\db\models\query.py:665: in create
+    obj.save(force_insert=True, using=self.db)
+core\models.py:98: in save
+    self.full_clean()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Sale: ������ 1 � vpo_user_1>, exclude = set(), validate_unique = True
+validate_constraints = True
+
+    def full_clean(self, exclude=None, validate_unique=True, validate_constraints=True):
+        """
+        Call clean_fields(), clean(), validate_unique(), and
+        validate_constraints() on the model. Raise a ValidationError for any
+        errors that occur.
+        """
+        errors = {}
+        if exclude is None:
+            exclude = set()
+        else:
+            exclude = set(exclude)
+    
+        try:
+            self.clean_fields(exclude=exclude)
+        except ValidationError as e:
+            errors = e.update_error_dict(errors)
+    
+        # Form.clean() is run even if other validation fails, so do the
+        # same with Model.clean() for consistency.
+        try:
+            self.clean()
+        except ValidationError as e:
+            errors = e.update_error_dict(errors)
+    
+        # Run unique checks, but only for fields that passed validation.
+        if validate_unique:
+            for name in errors:
+                if name != NON_FIELD_ERRORS and name not in exclude:
+                    exclude.add(name)
+            try:
+                self.validate_unique(exclude=exclude)
+            except ValidationError as e:
+                errors = e.update_error_dict(errors)
+    
+        # Run constraints checks, but only for fields that passed validation.
+        if validate_constraints:
+            for name in errors:
+                if name != NON_FIELD_ERRORS and name not in exclude:
+                    exclude.add(name)
+            try:
+                self.validate_constraints(exclude=exclude)
+            except ValidationError as e:
+                errors = e.update_error_dict(errors)
+    
+        if errors:
+>           raise ValidationError(errors)
+E           django.core.exceptions.ValidationError: {'property': ['������� � ����� Property ��� ����������.']}
+
+venv\Lib\site-packages\django\db\models\base.py:1679: ValidationError
+============================== warnings summary ===============================
+verification_tests/test_integration_extra.py: 13 warnings
+verification_tests/test_integration_properties.py: 48 warnings
+verification_tests/test_integration_vacancies.py: 22 warnings
+verification_tests/test_scenarios.py: 7 warnings
+  C:\Users\Sanechka\Desktop\���\����\labs 3-5\project\venv\Lib\site-packages\django\core\handlers\base.py:61: UserWarning: No directory at: C:\Users\Sanechka\Desktop\���\����\labs 3-5\project\staticfiles\
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.12-final-0 _______________
+
+Name                                      Stmts   Miss Branch BrPart   Cover   Missing
+--------------------------------------------------------------------------------------
+core\__init__.py                              0      0      0      0 100.00%
+core\admin.py                               114      2      0      0  98.25%   183, 211
+core\api_vpo.py                             239    199    102      0  11.73%   27, 31-41, 45-59, 63-64, 68, 75, 79, 83-84, 94-109, 114-132, 137-161, 166-205, 210-246, 251-266, 271-274, 280-301
+core\apps.py                                  7      0      0      0 100.00%
+core\charts.py                               56      0      4      0 100.00%
+core\context_processors.py                    7      0      0      0 100.00%
+core\decorators.py                           23      2      6      1  89.66%   31, 46
+core\external_api.py                         70      6     10      0  92.50%   131-136
+core\forms.py                               128     13     28      9  84.62%   30-32, 73, 85, 112->114, 151->exit, 164, 171, 201-212, 224
+core\management\__init__.py                   0      0      0      0 100.00%
+core\management\commands\__init__.py          0      0      0      0 100.00%
+core\management\commands\seed_data.py       129      4     56      7  94.05%   242, 245, 258->261, 283->286, 309->307, 325, 355
+core\management\commands\wait_for_db.py      20      4      2      1  77.27%   27-30
+core\middleware.py                           12      0      0      0 100.00%
+core\models.py                              340     36     40     13  86.58%   26, 32, 43-46, 97->99, 144, 148, 190, 248, 250, 254-255, 278-279, 283-284, 286->291, 289, 291->296, 294, 297, 306-308, 391, 395, 420, 447, 467, 487, 508, 530, 534, 556, 580, 584-585
+core\parallel_utils.py                       17      0      2      0 100.00%
+core\signals.py                              15      0      4      1  94.74%   25->exit
+core\statistics.py                           38      5     12      2  82.00%   86-90, 99
+core\timezone_utils.py                       62      4     20      6  87.80%   25->27, 59->64, 61->64, 84, 95, 97, 114
+core\urls.py                                  5      0      0      0 100.00%
+core\vacancy_application.py                  46      0      6      0 100.00%
+core\validators.py                           14      0      6      0 100.00%
+core\views.py                               464     57    140     31  84.11%   85, 191-192, 265-267, 294-295, 309, 337, 349-351, 372-373, 396, 398, 457-460, 476->478, 482-483, 500, 526-527, 536-537, 550-551, 567-570, 574, 604-605, 619-620, 639-641, 671, 701, 708-709, 768, 788, 818-819, 824->827, 853-854, 856->871, 885-899
+--------------------------------------------------------------------------------------
+TOTAL                                      1806    332    438     71  76.87%
+Coverage HTML written to dir htmlcov
+Required test coverage of 70% reached. Total coverage: 76.87%
+=========================== short test summary info ===========================
+FAILED verification_tests/test_scenarios.py::test_regression_duplicate_sale_must_be_forbidden_at_model_boundary
+1 failed, 165 passed, 90 warnings in 292.71s (0:04:52)

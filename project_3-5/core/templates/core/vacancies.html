@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Вакансии{% endblock %}
+{% block content %}
+<section aria-labelledby="vacancies-heading">
+    <h1 id="vacancies-heading">Вакансии</h1>
+    <form method="get">
+        <label for="vacancies-search">Поиск</label>
+        <input id="vacancies-search" name="q" type="search" placeholder="Поиск по вакансии" value="{{ request.GET.q }}">
+        <label for="vacancies-sort">Сортировка</label>
+        <select id="vacancies-sort" name="sort">
+            <option value="title" {% if request.GET.sort == 'title' or not request.GET.sort %}selected{% endif %}>Название А–Я</option>
+            <option value="-title" {% if request.GET.sort == '-title' %}selected{% endif %}>Название Я–А</option>
+            <option value="salary_from" {% if request.GET.sort == 'salary_from' %}selected{% endif %}>Зарплата ↑</option>
+            <option value="-salary_from" {% if request.GET.sort == '-salary_from' %}selected{% endif %}>Зарплата ↓</option>
+        </select>
+        <button type="submit">Найти</button>
+    </form>
+    <!-- float: right у зарплаты; clear: both после карточки. -->
+    <ul class="vacancy-list">
+        {% for v in vacancies %}
+            <li>
+                {% if v.salary_from %}<span class="vacancy-list__salary">от {{ v.salary_from }} BYN</span>{% endif %}
+                <h2>{{ v.title }}</h2>
+                <p class="vacancy-list__description">{{ v.description }}</p>
+                <a class="button-link" href="{% url 'vacancy_apply' v.pk %}">Откликнуться</a>
+            </li>
+        {% empty %}
+            <li>Нет вакансий.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
