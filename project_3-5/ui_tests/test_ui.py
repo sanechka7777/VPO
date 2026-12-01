@@ -136,3 +136,18 @@ def test_application_label_and_keyboard_focus(page, live_server, make_vacancy):
     expect(page.locator('[name="email"]')).to_be_focused()
     expect(page.get_by_role('checkbox')).to_be_visible()
     expect(page.get_by_role('button', name='Отправить отклик')).to_be_enabled()
+
+
+def test_property_detail_layout_and_image(page, live_server, make_property):
+    prop = make_property(title='Дом ' + 'Д' * 90)
+    page.set_viewport_size({'width': 375, 'height': 850})
+    response = page.goto(live_server.url + f'/properties/{prop.pk}/', wait_until='load')
+    assert response.status == 200
+    heading = page.get_by_role('heading', name=prop.title, exact=True)
+    expect(heading).to_be_visible()
+    image = page.locator('article.property-detail img').first
+    image.scroll_into_view_if_needed()
+    expect(image).to_be_visible()
+    assert image.evaluate('(image) => image.complete && image.naturalWidth > 0')
+    assert heading.evaluate('(heading) => heading.scrollWidth <= heading.clientWidth')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')

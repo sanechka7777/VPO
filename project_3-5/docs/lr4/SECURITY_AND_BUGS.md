@@ -18,6 +18,8 @@
 | Токен устаревает, смена пароля его отзывает | `test_expired_signed_token_rejected`, `test_token_bears_no_password_and_invalid_after_password_change` | PASS |
 | API покупка фиксирует audit INFO без PII | `test_purchase_api_emits_audit_event` | PASS: `api_purchase_success` с ID |
 
+Повтор 02.12.2026 с конфигурацией pytest-lr4.ini — 20 PASS. [Протокол повтора](../../evidence/lr4/api-confirmation.xml).
+
 ## 2. Исправления и область проверки
 
 - ISSUE-001–005 закрыты. Уникальность обеспечивает ограничение БД, HTML-покупка атомарна и передаёт в журнал ID успешной операции после фиксации транзакции. Повторные проверки подтверждены отдельными JUnit.
