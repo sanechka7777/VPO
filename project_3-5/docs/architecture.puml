@@ -1,0 +1,23 @@
+@startuml
+actor Пользователь as User
+component Браузер as Browser
+package Django {
+  component Маршруты as URLs
+  component Представления as Views
+  component Формы as Forms
+  component "Модели и ORM" as ORM
+  component Шаблоны as Templates
+}
+database SQLite
+folder "Файлы media" as Media
+cloud "Внешние HTTP-сервисы" as External
+User --> Browser
+Browser --> URLs
+URLs --> Views
+Views --> Forms
+Views --> ORM
+Views --> Templates
+ORM --> SQLite
+Views --> Media
+Views --> External
+@enduml
