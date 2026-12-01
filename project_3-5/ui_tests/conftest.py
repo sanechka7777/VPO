@@ -18,7 +18,7 @@ def browser():
         name = os.getenv('VPO_BROWSER', 'chromium')
         if name not in ('chromium', 'firefox', 'webkit'):
             raise ValueError('VPO_BROWSER must be chromium, firefox, or webkit')
-        options = {'headless': True}
+        options = {'headless': os.getenv('VPO_UI_HEADED') != '1'}
         if name == 'chromium':
             executable = os.getenv('VPO_CHROMIUM_PATH') or shutil.which('chromium')
             if executable:

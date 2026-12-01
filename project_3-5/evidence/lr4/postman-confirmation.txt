@@ -1,0 +1,171 @@
+(node:26184) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+homeFULL | ЛР4 | локальные API проверки
+
+□ 01 | Регистрация и токены
+└ Негатив: неверный пароль
+  POST http://127.0.0.1:8025/api/v1/auth/login/ [401 Unauthorized, 351B, 1007ms]
+  √  HTTP 401
+  √  Сообщение не раскрывает учётные данные
+
+└ Логин клиента → clientToken
+  POST http://127.0.0.1:8025/api/v1/auth/login/ [200 OK, 588B, 821ms]
+  √  HTTP 200
+  √  Ответ содержит bearer
+
+└ Логин сотрудника → employeeToken
+  POST http://127.0.0.1:8025/api/v1/auth/login/ [200 OK, 591B, 843ms]
+  √  HTTP 200
+  √  Получен token
+
+└ Логин администратора → adminToken
+  POST http://127.0.0.1:8025/api/v1/auth/login/ [200 OK, 586B, 806ms]
+  √  HTTP 200
+  √  Роль admin
+
+└ Негатив: неизвестный метод login
+  GET http://127.0.0.1:8025/api/v1/auth/login/ [405 Method Not Allowed, 356B, 7ms]
+  √  HTTP 405
+
+└ Негатив: неверный email при регистрации
+  POST http://127.0.0.1:8025/api/v1/auth/register/ [400 Bad Request, 1.39kB, 17ms]
+  √  HTTP 400
+  √  Ошибки полей
+
+□ 02 | Каталог и CRUD недвижимости
+└ Каталог доступен без токена
+  GET http://127.0.0.1:8025/api/v1/properties/ [200 OK, 3.99kB, 13ms]
+  √  HTTP 200
+  √  properties — массив
+
+└ Список вакансий → vacancyId
+  GET http://127.0.0.1:8025/api/v1/vacancies/ [200 OK, 6.89kB, 6ms]
+  √  HTTP 200
+  √  vacancies — массив
+
+└ Карточка недвижимости
+  GET http://127.0.0.1:8025/api/v1/properties/2/ [200 OK, 1.06kB, 7ms]
+  √  HTTP 200
+  √  ID совпадает
+
+└ Негатив: несуществующий объект
+  GET http://127.0.0.1:8025/api/v1/properties/999999999/ [404 Not Found, 347B, 7ms]
+  √  HTTP 404
+  √  JSON ошибка
+
+└ Негатив: создание без токена
+  POST http://127.0.0.1:8025/api/v1/properties/ [401 Unauthorized, 364B, 5ms]
+  √  HTTP 401
+
+└ Негатив: клиент не может создавать
+  POST http://127.0.0.1:8025/api/v1/properties/ [403 Forbidden, 338B, 6ms]
+  √  HTTP 403
+
+└ Сотрудник создаёт объект → createdPropertyId
+  POST http://127.0.0.1:8025/api/v1/properties/ [201 Created, 879B, 33ms]
+  √  HTTP 201
+  √  Объект создан
+
+└ Сотрудник редактирует объект
+  PATCH http://127.0.0.1:8025/api/v1/properties/11/ [200 OK, 890B, 32ms]
+  √  HTTP 200
+  √  Название обновлено
+
+└ Негатив: другое лицо не может скрыть
+  DELETE http://127.0.0.1:8025/api/v1/properties/11/ [403 Forbidden, 338B, 9ms]
+  √  HTTP 403
+
+□ 03 | Оформление сделки и продажи
+└ Негатив: покупка без токена
+  POST http://127.0.0.1:8025/api/v1/properties/11/buy/ [401 Unauthorized, 364B, 4ms]
+  √  HTTP 401
+
+└ Негатив: покупка без подтверждения
+  POST http://127.0.0.1:8025/api/v1/properties/11/buy/ [400 Bad Request, 352B, 7ms]
+  √  HTTP 400
+
+└ Клиент покупает созданный объект
+  POST http://127.0.0.1:8025/api/v1/properties/11/buy/ [201 Created, 365B, 30ms]
+  √  HTTP 201
+  √  Состояние sold
+
+└ Негатив: повторная покупка
+  POST http://127.0.0.1:8025/api/v1/properties/11/buy/ [409 Conflict, 348B, 7ms]
+  √  HTTP 409
+
+└ Негатив: проданный объект нельзя активировать
+  PATCH http://127.0.0.1:8025/api/v1/properties/11/ [409 Conflict, 363B, 15ms]
+  √  HTTP 409
+
+└ Клиент видит свои сделки
+  GET http://127.0.0.1:8025/api/v1/sales/ [200 OK, 470B, 9ms]
+  √  HTTP 200
+  √  Продажи — массив
+  √  Своя созданная продажа есть
+
+└ Негатив: список без токена
+  GET http://127.0.0.1:8025/api/v1/sales/ [401 Unauthorized, 364B, 9ms]
+  √  HTTP 401
+
+└ Сотрудник видит свои сделки
+  GET http://127.0.0.1:8025/api/v1/sales/ [200 OK, 543B, 13ms]
+  √  HTTP 200
+  √  Ответ sales
+
+□ 04 | Отклики на вакансию
+└ Гость отправляет отклик
+  POST http://127.0.0.1:8025/api/v1/vacancies/1/apply/ [201 Created, 357B, 76ms]
+  √  HTTP 201
+  √  created=true
+
+└ Авторизованный клиент отправляет отклик
+  POST http://127.0.0.1:8025/api/v1/vacancies/1/apply/ [201 Created, 357B, 18ms]
+  √  HTTP 201
+
+└ Негатив: без согласия
+  POST http://127.0.0.1:8025/api/v1/vacancies/1/apply/ [400 Bad Request, 509B, 4ms]
+  √  HTTP 400
+  √  consent обязателен
+
+└ Негатив: закрытая/неизвестная вакансия
+  POST http://127.0.0.1:8025/api/v1/vacancies/999999999/apply/ [404 Not Found, 358B, 6ms]
+  √  HTTP 404
+
+└ Негатив: недействительный bearer
+  POST http://127.0.0.1:8025/api/v1/vacancies/1/apply/ [401 Unauthorized, 363B, 6ms]
+  √  HTTP 401
+
+□ 05 | Права и совместимость старого API
+└ Старый API без сессии возвращает 401
+  GET http://127.0.0.1:8025/api/sales/ [401 Unauthorized, 345B, 7ms]
+  √  HTTP 401
+
+└ Неверный метод нового API
+  POST http://127.0.0.1:8025/api/v1/sales/ [405 Method Not Allowed, 356B, 6ms]
+  √  HTTP 405
+
+└ Неизвестный API маршрут
+  GET http://127.0.0.1:8025/api/v1/not-existing/ [404 Not Found, 14.88kB, 33ms]
+  √  HTTP 404
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 31 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 31 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                 31 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 48 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 6s                                            │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 29.78kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 124ms [min: 4ms, max: 1007ms, s.d.: 288ms] │
+└───────────────────────────────────────────────────────────────────┘
