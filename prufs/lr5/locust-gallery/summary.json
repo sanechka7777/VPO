@@ -1,0 +1,56 @@
+{
+  "baseline-1": {
+    "Request Count": "28",
+    "Failure Count": "0",
+    "Requests/s": "0.4794400458611145",
+    "95%": "110"
+  },
+  "load-40": {
+    "Request Count": "1481",
+    "Failure Count": "0",
+    "Requests/s": "19.593265970377196",
+    "95%": "170"
+  },
+  "stress-20-window": {
+    "current_response_time_percentile_95": null,
+    "total_rps": 10.329683896223928,
+    "num_requests": 243,
+    "num_failures": 0
+  },
+  "stress-40-window": {
+    "current_response_time_percentile_95": null,
+    "total_rps": 14.885820316086937,
+    "num_requests": 710,
+    "num_failures": 0
+  },
+  "stress-60-window": {
+    "current_response_time_percentile_95": null,
+    "total_rps": 17.005361649037265,
+    "num_requests": 1228,
+    "num_failures": 0
+  },
+  "stress-80-window": {
+    "current_response_time_percentile_95": null,
+    "total_rps": 17.63480221210359,
+    "num_requests": 1684,
+    "num_failures": 0
+  },
+  "stress-at-80": {
+    "Request Count": "1717",
+    "Failure Count": "0",
+    "Requests/s": "17.533452706852554",
+    "95%": "2800"
+  },
+  "stress-1-window": {
+    "current_response_time_percentile_95": null,
+    "total_rps": 14.879608405427517,
+    "num_requests": 1780,
+    "num_failures": 0
+  },
+  "stress-total": {
+    "Request Count": "1780",
+    "Failure Count": "0",
+    "Requests/s": "14.879608405427517",
+    "95%": "2900"
+  }
+}
